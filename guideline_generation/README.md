@@ -1,7 +1,3 @@
-Here’s a clean, drop-in **updated README** for `guideline_generation/` that adds the **consolidation step** and the **new output filename** `all_event_annotations_guideline_<variant>.json`. You can replace your current file with this.
-
----
-
 # Guideline Generation — README
 
 This doc walks you through generating **annotation guidelines** for event extraction in **six stages**:
