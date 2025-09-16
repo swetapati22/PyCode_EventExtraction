@@ -1,0 +1,120 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type DeclareBankruptcy which is a child event type of super class BusinessEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+DeclareBankruptcy which is a child event type of super class BusinessEvent
+Arguments:
+Argument 1 -> org
+Argument 2 -> place
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+worldcom once employed 80,000 people and went broke on the largest corporate bankruptcy in the united states.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Place' extracted spans ['united states']
+For argument 'Org' extracted spans ['worldcom']
+
+Example 2
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+Bankrupt energy giant Enron Corp is considering bringing legal action against its own bankers for giving bad financial advice that helped lead to its downfall, the Wall Street Journal reported Wednesday.
+### Event Trigger ###
+Bankrupt
+### Event Arguments ###
+For argument 'Org' extracted spans ['Enron Corp']
+
+Example 3
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+despite operating under bankruptcy laws, united posted the best on time performance.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Org' extracted spans ['united']
+
+Example 4
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+the flight attendants came in with a close vote rejecting these concessions so the ceo has extended the deadline today, if they don't ratify these agreements, amr will have to file for bankruptcy.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Org' extracted spans ['amr']
+
+Example 5
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+usairways is flying its way out of bankruptcy.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Org' extracted spans ['usairways']

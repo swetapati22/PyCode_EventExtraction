@@ -1,0 +1,33 @@
+[
+  {
+    "id": "CNN_ENG_20030605_065831.18-EV6-1",
+    "text": "worldcom once employed 80,000 people and went broke on the largest corporate bankruptcy in the united states.",
+    "doc_id": "CNN_ENG_20030605_065831.18",
+    "wnd_id": "CNN_ENG_20030605_065831.18-6",
+    "pycode_event_type": "DeclareBankruptcy(BusinessEvent)",
+    "event_main_type": "Business",
+    "event_subtype": "Declare-Bankruptcy",
+    "event_type": "Business:Declare-Bankruptcy",
+    "trigger": {
+      "text": "bankruptcy",
+      "start": 12,
+      "end": 13
+    },
+    "arguments": [
+      {
+        "entity_id": "CNN_ENG_20030605_065831.18-E7-10",
+        "role": "Place",
+        "text": "united states",
+        "start": 15,
+        "end": 17
+      },
+      {
+        "entity_id": "CNN_ENG_20030605_065831.18-E5-8",
+        "role": "Org",
+        "text": "worldcom",
+        "start": 0,
+        "end": 1
+      }
+    ]
+  }
+]

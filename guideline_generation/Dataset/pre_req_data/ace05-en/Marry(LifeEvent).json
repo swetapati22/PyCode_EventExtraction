@@ -1,0 +1,40 @@
+[
+  {
+    "id": "AFP_ENG_20030508.0357-EV1-2",
+    "text": "Prison authorities have given the nod for Anwar to be taken home later in the afternoon to marry his eldest daughter, Nurul Izzah, to engineer Raja Ahmad Sharir Iskandar in a traditional Malay ceremony, he said.",
+    "doc_id": "AFP_ENG_20030508.0357",
+    "wnd_id": "AFP_ENG_20030508.0357-3",
+    "pycode_event_type": "Marry(LifeEvent)",
+    "event_main_type": "Life",
+    "event_subtype": "Marry",
+    "event_type": "Life:Marry",
+    "trigger": {
+      "text": "marry",
+      "start": 17,
+      "end": 18
+    },
+    "arguments": [
+      {
+        "entity_id": "AFP_ENG_20030508.0357-E5-7",
+        "role": "Person",
+        "text": "daughter",
+        "start": 20,
+        "end": 21
+      },
+      {
+        "entity_id": "AFP_ENG_20030508.0357-E6-10",
+        "role": "Person",
+        "text": "Raja Ahmad Sharir Iskandar",
+        "start": 27,
+        "end": 31
+      },
+      {
+        "entity_id": "AFP_ENG_20030508.0357-E4-5",
+        "role": "Place",
+        "text": "home",
+        "start": 11,
+        "end": 12
+      }
+    ]
+  }
+]

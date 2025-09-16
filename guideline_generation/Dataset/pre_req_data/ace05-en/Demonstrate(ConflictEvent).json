@@ -1,0 +1,54 @@
+[
+  {
+    "id": "AFP_ENG_20030323.0020-EV24-1",
+    "text": "Protesters also gathered in their thousands in Halifax, Calgary, Edmonton and Vancouver.",
+    "doc_id": "AFP_ENG_20030323.0020",
+    "wnd_id": "AFP_ENG_20030323.0020-41",
+    "pycode_event_type": "Demonstrate(ConflictEvent)",
+    "event_main_type": "Conflict",
+    "event_subtype": "Demonstrate",
+    "event_type": "Conflict:Demonstrate",
+    "trigger": {
+      "text": "gathered",
+      "start": 2,
+      "end": 3
+    },
+    "arguments": [
+      {
+        "entity_id": "AFP_ENG_20030323.0020-E102-161",
+        "role": "Place",
+        "text": "Halifax",
+        "start": 7,
+        "end": 8
+      },
+      {
+        "entity_id": "AFP_ENG_20030323.0020-E103-162",
+        "role": "Place",
+        "text": "Calgary",
+        "start": 9,
+        "end": 10
+      },
+      {
+        "entity_id": "AFP_ENG_20030323.0020-E104-163",
+        "role": "Place",
+        "text": "Edmonton",
+        "start": 11,
+        "end": 12
+      },
+      {
+        "entity_id": "AFP_ENG_20030323.0020-E105-164",
+        "role": "Place",
+        "text": "Vancouver",
+        "start": 13,
+        "end": 14
+      },
+      {
+        "entity_id": "AFP_ENG_20030323.0020-E101-159",
+        "role": "Entity",
+        "text": "Protesters",
+        "start": 0,
+        "end": 1
+      }
+    ]
+  }
+]

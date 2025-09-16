@@ -1,0 +1,190 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Demonstrate which is a child event type of super class ConflictEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Demonstrate which is a child event type of super class ConflictEvent
+Arguments:
+Argument 1 -> time
+Argument 2 -> entity
+Argument 3 -> place
+Argument 4 -> police
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Demonstrate(ConflictEvent)
+### Input Text ###
+Protesters also gathered in their thousands in Halifax, Calgary, Edmonton and Vancouver.
+### Event Trigger ###
+gathered
+### Event Arguments ###
+For argument 'Place' extracted spans ['Halifax', 'Calgary', 'Edmonton', 'Vancouver']
+For argument 'Entity' extracted spans ['Protesters']
+
+Example 2
+#### Event Type ####
+Demonstrate(ConflictEvent)
+### Input Text ###
+Liana Owen drove 10 hours from Pennsylvania to attend the rally in Manhattan with her parents.
+### Event Trigger ###
+rally
+### Event Arguments ###
+For argument 'Entity' extracted spans ['Liana Owen', 'parents']
+For argument 'Place' extracted spans ['Manhattan']
+
+Example 3
+#### Event Type ####
+Demonstrate(ConflictEvent)
+### Input Text ###
+Up to 20,000 protesters thronged the plazas and streets of San Francisco, where more than 1,600 people were arrested in the past two days in a civil disobedience campaign.
+### Event Trigger ###
+campaign
+### Event Arguments ###
+For argument 'Place' extracted spans ['plazas', 'streets']
+For argument 'Entity' extracted spans ['protesters']
+
+Example 4
+#### Event Type ####
+Demonstrate(ConflictEvent)
+### Input Text ###
+tens of thousands of college and high school students stage antiwar protests on campuses yesterday from coast-to-coast.
+### Event Trigger ###
+protests
+### Event Arguments ###
+For argument 'Place' extracted spans ['coast', 'coast']
+For argument 'Entity' extracted spans ['students']
+
+Example 5
+#### Event Type ####
+Demonstrate(ConflictEvent)
+### Input Text ###
+Some 70 people were arrested Saturday as demonstrators clashed with police at the end of a major peace rally here, as at least 200,000 anti-war protesters took to the streets across the United States and Canada.
+### Event Trigger ###
+rally
+### Event Arguments ###
+For argument 'Place' extracted spans ['here']
+For argument 'Entity' extracted spans ['protesters']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+StartOrg(BusinessEvent)
+### Input Text ###
+A U.S.-sponsored forum that brought Iraqi opposition leaders together to shape the country's postwar government began Tuesday with a U.S. promise not to rule Iraq and concluded with an agreement to meet again in 10 days.
+### Event Trigger ###
+shape
+### Event Arguments ###
+For argument 'Org' extracted spans ['government']
+For argument 'Agent' extracted spans ['U.S', 'leaders']
+For argument 'Place' extracted spans ['Iraq']
+
+Example 7
+#### Event Type ####
+EndPosition(PersonnelEvent)
+### Input Text ###
+Putin, who enjoyed a warm relationship with former Chinese president Jiang Zeming, has made efforts to nurture ties with Hu and was the first world leader to go to Beijing to meet him in December when he was president-in-waiting.
+### Event Trigger ###
+former
+### Event Arguments ###
+For argument 'Person' extracted spans ['president']
+For argument 'Place' extracted spans ['Chinese']
+For argument 'Entity' extracted spans ['Chinese']
+
+Example 8
+#### Event Type ####
+TransferMoney(TransactionEvent)
+### Input Text ###
+Of course outspoken organizations such as Planned Parenthood, which gives a lot of money to Democrats, will fight with everything they've got to keep the Democratic platform as liberal as possible.
+### Event Trigger ###
+gives
+### Event Arguments ###
+For argument 'Giver' extracted spans ['Planned Parenthood']
+For argument 'Beneficiary' extracted spans ['Democrats']
+For argument 'Recipient' extracted spans ['Democrats']
+
+Example 9
+#### Event Type ####
+Extradite(JusticeEvent)
+### Input Text ###
+The waiver of extradition that she signed simply means that if she skips out and goes to another state, she can't contest the right of the original court to have her hauled back to its jurisdiction, and that the court won't have to initiate the time-consuming process of extraditing her.
+### Event Trigger ###
+extradition
+### Event Arguments ###
+For argument 'Person' extracted spans ['she']
+For argument 'Origin' extracted spans ['state']
+For argument 'Destination' extracted spans ['jurisdiction']
+For argument 'Agent' extracted spans ['court']
+
+Example 10
+#### Event Type ####
+ArrestJail(JusticeEvent)
+### Input Text ###
+Police arrested her in Abilene, Texas, Saturday where she had moved with a friend June 2.
+### Event Trigger ###
+arrested
+### Event Arguments ###
+For argument 'Person' extracted spans ['her']
+For argument 'Place' extracted spans ['Abilene']
+For argument 'Agent' extracted spans ['Police']

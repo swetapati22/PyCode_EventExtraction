@@ -1,0 +1,40 @@
+[
+  {
+    "id": "AFP_ENG_20030311.0491-EV6-1",
+    "text": "In December 2001, a Manhattan jury convicted Sotheby's main shareholder and former chairman Alfred Taubman of entering into a price-fixing agreement with Christie's.",
+    "doc_id": "AFP_ENG_20030311.0491",
+    "wnd_id": "AFP_ENG_20030311.0491-8",
+    "pycode_event_type": "Convict(JusticeEvent)",
+    "event_main_type": "Justice",
+    "event_subtype": "Convict",
+    "event_type": "Justice:Convict",
+    "trigger": {
+      "text": "convicted",
+      "start": 7,
+      "end": 8
+    },
+    "arguments": [
+      {
+        "entity_id": "AFP_ENG_20030311.0491-E11-13",
+        "role": "Defendant",
+        "text": "Alfred Taubman",
+        "start": 14,
+        "end": 16
+      },
+      {
+        "entity_id": "AFP_ENG_20030311.0491-E10-12",
+        "role": "Place",
+        "text": "Manhattan",
+        "start": 5,
+        "end": 6
+      },
+      {
+        "entity_id": "AFP_ENG_20030311.0491-E9-11",
+        "role": "Adjudicator",
+        "text": "jury",
+        "start": 6,
+        "end": 7
+      }
+    ]
+  }
+]

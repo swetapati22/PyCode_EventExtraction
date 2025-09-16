@@ -1,0 +1,51 @@
+{
+  "LifeEvent": [
+    "BeBorn(LifeEvent)",
+    "Die(LifeEvent)",
+    "Divorce(LifeEvent)",
+    "Injure(LifeEvent)",
+    "Marry(LifeEvent)"
+  ],
+  "ConflictEvent": [
+    "Attack(ConflictEvent)",
+    "Demonstrate(ConflictEvent)"
+  ],
+  "MovementEvent": [
+    "Transport(MovementEvent)"
+  ],
+  "TransactionEvent": [
+    "TransferMoney(TransactionEvent)",
+    "TransferOwnership(TransactionEvent)"
+  ],
+  "JusticeEvent": [
+    "Acquit(JusticeEvent)",
+    "Appeal(JusticeEvent)",
+    "ArrestJail(JusticeEvent)",
+    "ChargeIndict(JusticeEvent)",
+    "Convict(JusticeEvent)",
+    "Execute(JusticeEvent)",
+    "Extradite(JusticeEvent)",
+    "Fine(JusticeEvent)",
+    "Pardon(JusticeEvent)",
+    "ReleaseParole(JusticeEvent)",
+    "Sentence(JusticeEvent)",
+    "Sue(JusticeEvent)",
+    "TrialHearing(JusticeEvent)"
+  ],
+  "PersonnelEvent": [
+    "Elect(PersonnelEvent)",
+    "EndPosition(PersonnelEvent)",
+    "Nominate(PersonnelEvent)",
+    "StartPosition(PersonnelEvent)"
+  ],
+  "ContactEvent": [
+    "Meet(ContactEvent)",
+    "PhoneWrite(ContactEvent)"
+  ],
+  "BusinessEvent": [
+    "DeclareBankruptcy(BusinessEvent)",
+    "EndOrg(BusinessEvent)",
+    "MergeOrg(BusinessEvent)",
+    "StartOrg(BusinessEvent)"
+  ]
+}

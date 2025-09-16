@@ -1,0 +1,40 @@
+[
+  {
+    "id": "CNN_ENG_20030528_172957.18-EV2-1",
+    "text": "he called the case and i'm quoting now, a judge's worst nightmare, but he noted that maryland parole boards and the facility where michael serious was held, the institution made what the judge called the final decision on whether to release serious.",
+    "doc_id": "CNN_ENG_20030528_172957.18",
+    "wnd_id": "CNN_ENG_20030528_172957.18-13",
+    "pycode_event_type": "ReleaseParole(JusticeEvent)",
+    "event_main_type": "Justice",
+    "event_subtype": "Release-Parole",
+    "event_type": "Justice:Release-Parole",
+    "trigger": {
+      "text": "release",
+      "start": 45,
+      "end": 46
+    },
+    "arguments": [
+      {
+        "entity_id": "CNN_ENG_20030528_172957.18-E16-47",
+        "role": "Person",
+        "text": "serious",
+        "start": 46,
+        "end": 47
+      },
+      {
+        "entity_id": "CNN_ENG_20030528_172957.18-E25-40",
+        "role": "Entity",
+        "text": "boards",
+        "start": 22,
+        "end": 23
+      },
+      {
+        "entity_id": "CNN_ENG_20030528_172957.18-E14-34",
+        "role": "Entity",
+        "text": "facility",
+        "start": 25,
+        "end": 26
+      }
+    ]
+  }
+]

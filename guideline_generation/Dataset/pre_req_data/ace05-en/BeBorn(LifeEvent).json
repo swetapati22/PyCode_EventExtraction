@@ -1,0 +1,47 @@
+[
+  {
+    "id": "AFP_ENG_20030616.0715-EV2-1",
+    "text": "Kristin Scott, the mother, told police she gave birth secretly to both babies at her parents' home in Byrds Creek, Richland County, one of unknown sex in April 2001 and the other, a fullterm girl, January 14.",
+    "doc_id": "AFP_ENG_20030616.0715",
+    "wnd_id": "AFP_ENG_20030616.0715-2",
+    "pycode_event_type": "BeBorn(LifeEvent)",
+    "event_main_type": "Life",
+    "event_subtype": "Be-Born",
+    "event_type": "Life:Be-Born",
+    "trigger": {
+      "text": "birth",
+      "start": 10,
+      "end": 11
+    },
+    "arguments": [
+      {
+        "entity_id": "AFP_ENG_20030616.0715-E1-74",
+        "role": "Person",
+        "text": "babies",
+        "start": 14,
+        "end": 15
+      },
+      {
+        "entity_id": "AFP_ENG_20030616.0715-E23-59",
+        "role": "Person",
+        "text": "one",
+        "start": 27,
+        "end": 28
+      },
+      {
+        "entity_id": "AFP_ENG_20030616.0715-E6-9",
+        "role": "Person",
+        "text": "other",
+        "start": 36,
+        "end": 37
+      },
+      {
+        "entity_id": "AFP_ENG_20030616.0715-E24-4",
+        "role": "Place",
+        "text": "home",
+        "start": 19,
+        "end": 20
+      }
+    ]
+  }
+]

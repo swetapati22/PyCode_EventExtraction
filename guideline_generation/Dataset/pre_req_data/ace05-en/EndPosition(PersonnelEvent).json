@@ -1,0 +1,40 @@
+[
+  {
+    "id": "AFP_ENG_20030522.0878-EV6-1",
+    "text": "Putin, who enjoyed a warm relationship with former Chinese president Jiang Zeming, has made efforts to nurture ties with Hu and was the first world leader to go to Beijing to meet him in December when he was president-in-waiting.",
+    "doc_id": "AFP_ENG_20030522.0878",
+    "wnd_id": "AFP_ENG_20030522.0878-7",
+    "pycode_event_type": "EndPosition(PersonnelEvent)",
+    "event_main_type": "Personnel",
+    "event_subtype": "End-Position",
+    "event_type": "Personnel:End-Position",
+    "trigger": {
+      "text": "former",
+      "start": 8,
+      "end": 9
+    },
+    "arguments": [
+      {
+        "entity_id": "AFP_ENG_20030522.0878-E61-115",
+        "role": "Person",
+        "text": "president",
+        "start": 10,
+        "end": 11
+      },
+      {
+        "entity_id": "AFP_ENG_20030522.0878-E4-16",
+        "role": "Place",
+        "text": "Chinese",
+        "start": 9,
+        "end": 10
+      },
+      {
+        "entity_id": "AFP_ENG_20030522.0878-E4-16",
+        "role": "Entity",
+        "text": "Chinese",
+        "start": 9,
+        "end": 10
+      }
+    ]
+  }
+]

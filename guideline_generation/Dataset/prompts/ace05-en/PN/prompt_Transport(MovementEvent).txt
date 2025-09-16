@@ -1,0 +1,199 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Transport which is a child event type of super class MovementEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Transport which is a child event type of super class MovementEvent
+Arguments:
+Argument 1 -> origin
+Argument 2 -> victim
+Argument 3 -> vehicle
+Argument 4 -> time
+Argument 5 -> artifact
+Argument 6 -> destination
+Argument 7 -> place
+Argument 8 -> agent
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Transport(MovementEvent)
+### Input Text ###
+In last year's trial, the paper was convicted of defaming the government for publishing that trains running to and from southern Sudan were used to transport abducted women and children.
+### Event Trigger ###
+transport
+### Event Arguments ###
+For argument 'Vehicle' extracted spans ['trains']
+For argument 'Artifact' extracted spans ['women', 'children']
+For argument 'Destination' extracted spans ['Sudan']
+For argument 'Origin' extracted spans ['Sudan']
+
+Example 2
+#### Event Type ####
+Transport(MovementEvent)
+### Input Text ###
+And, particularly, I have in mind the Iraqi National Congress that Mr. Chalabi, who was assisted by U.S. forces in getting back into Iraq?
+### Event Trigger ###
+back
+### Event Arguments ###
+For argument 'Victim' extracted spans ['who']
+For argument 'Agent' extracted spans ['forces']
+For argument 'Place' extracted spans ['Iraq']
+
+Example 3
+#### Event Type ####
+Transport(MovementEvent)
+### Input Text ###
+Out of security concerns, major travel agencies, including the China International Travel Service, China Travel Service and China Youth Tourism Service, have temporarily suspended tours to Egypt and Turkey for Chinese tourists.
+### Event Trigger ###
+tours
+### Event Arguments ###
+For argument 'Artifact' extracted spans ['tourists']
+For argument 'Agent' extracted spans ['agencies', 'China International Travel Service', 'China Travel Service', 'China Youth Tourism Service']
+For argument 'Destination' extracted spans ['Egypt', 'Turkey']
+
+Example 4
+#### Event Type ####
+Transport(MovementEvent)
+### Input Text ###
+The United States is deploying some of Iraq's exiles and internal dissidents around the country to help root out pro-Saddam elements, keep order and distribute aid, according to one such organization, the Iraq National Congress.
+### Event Trigger ###
+deploying
+### Event Arguments ###
+For argument 'Artifact' extracted spans ['some', 'dissidents', 'elements']
+For argument 'Agent' extracted spans ['United States']
+For argument 'Origin' extracted spans ['country']
+
+Example 5
+#### Event Type ####
+Transport(MovementEvent)
+### Input Text ###
+Each day about 90,000 people cross the border between Malaysia and Singapore.
+### Event Trigger ###
+cross
+### Event Arguments ###
+For argument 'Destination' extracted spans ['Singapore', 'Malaysia']
+For argument 'Origin' extracted spans ['Malaysia', 'Singapore']
+For argument 'Artifact' extracted spans ['people']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+Acquit(JusticeEvent)
+### Input Text ###
+The Pakistani supreme court last year aquitted Ayub Masih, who had denied uttering any word against Islam or the Prophet Mohammad.
+### Event Trigger ###
+aquitted
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['Ayub Masih']
+For argument 'Adjudicator' extracted spans ['court']
+
+Example 7
+#### Event Type ####
+TransferMoney(TransactionEvent)
+### Input Text ###
+Of course outspoken organizations such as Planned Parenthood, which gives a lot of money to Democrats, will fight with everything they've got to keep the Democratic platform as liberal as possible.
+### Event Trigger ###
+gives
+### Event Arguments ###
+For argument 'Giver' extracted spans ['Planned Parenthood']
+For argument 'Beneficiary' extracted spans ['Democrats']
+For argument 'Recipient' extracted spans ['Democrats']
+
+Example 8
+#### Event Type ####
+Sentence(JusticeEvent)
+### Input Text ###
+Indonesian courts have increasingly handed out severe sentences, including death, for drug smugglers.
+### Event Trigger ###
+sentences
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['courts']
+For argument 'Defendant' extracted spans ['smugglers']
+For argument 'Place' extracted spans ['Indonesian']
+
+Example 9
+#### Event Type ####
+TrialHearing(JusticeEvent)
+### Input Text ###
+an oklahoma city judge has ruled prosecutors presented enough evidence at a preliminary hearing to try nichols on murder charges for the other 160 victims of the attack.
+### Event Trigger ###
+hearing
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['judge']
+For argument 'Defendant' extracted spans ['nichols']
+For argument 'Prosecutor' extracted spans ['prosecutors']
+For argument 'Place' extracted spans ['oklahoma city']
+
+Example 10
+#### Event Type ####
+EndPosition(PersonnelEvent)
+### Input Text ###
+Putin, who enjoyed a warm relationship with former Chinese president Jiang Zeming, has made efforts to nurture ties with Hu and was the first world leader to go to Beijing to meet him in December when he was president-in-waiting.
+### Event Trigger ###
+former
+### Event Arguments ###
+For argument 'Person' extracted spans ['president']
+For argument 'Place' extracted spans ['Chinese']
+For argument 'Entity' extracted spans ['Chinese']

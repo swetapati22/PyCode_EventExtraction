@@ -1,0 +1,40 @@
+[
+  {
+    "id": "APW_ENG_20030519.0548-EV6-1",
+    "text": "But after spending 40 days in prison, Jordan's King Abdullah II pardoned the former legislator known for her harsh criticism of the state.",
+    "doc_id": "APW_ENG_20030519.0548",
+    "wnd_id": "APW_ENG_20030519.0548-6",
+    "pycode_event_type": "Pardon(JusticeEvent)",
+    "event_main_type": "Justice",
+    "event_subtype": "Pardon",
+    "event_type": "Justice:Pardon",
+    "trigger": {
+      "text": "pardoned",
+      "start": 13,
+      "end": 14
+    },
+    "arguments": [
+      {
+        "entity_id": "APW_ENG_20030519.0548-E7-7",
+        "role": "Defendant",
+        "text": "legislator",
+        "start": 16,
+        "end": 17
+      },
+      {
+        "entity_id": "APW_ENG_20030519.0548-E5-6",
+        "role": "Place",
+        "text": "Jordan",
+        "start": 8,
+        "end": 9
+      },
+      {
+        "entity_id": "APW_ENG_20030519.0548-E2-4",
+        "role": "Adjudicator",
+        "text": "Abdullah II",
+        "start": 11,
+        "end": 13
+      }
+    ]
+  }
+]

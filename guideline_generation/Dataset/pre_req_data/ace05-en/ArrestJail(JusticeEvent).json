@@ -1,0 +1,40 @@
+[
+  {
+    "id": "AFP_ENG_20030616.0715-EV3-1",
+    "text": "Police arrested her in Abilene, Texas, Saturday where she had moved with a friend June 2.",
+    "doc_id": "AFP_ENG_20030616.0715",
+    "wnd_id": "AFP_ENG_20030616.0715-3",
+    "pycode_event_type": "ArrestJail(JusticeEvent)",
+    "event_main_type": "Justice",
+    "event_subtype": "Arrest-Jail",
+    "event_type": "Justice:Arrest-Jail",
+    "trigger": {
+      "text": "arrested",
+      "start": 1,
+      "end": 2
+    },
+    "arguments": [
+      {
+        "entity_id": "AFP_ENG_20030616.0715-E29-12",
+        "role": "Person",
+        "text": "her",
+        "start": 2,
+        "end": 3
+      },
+      {
+        "entity_id": "AFP_ENG_20030616.0715-E8-13",
+        "role": "Place",
+        "text": "Abilene",
+        "start": 4,
+        "end": 5
+      },
+      {
+        "entity_id": "AFP_ENG_20030616.0715-E32-8",
+        "role": "Agent",
+        "text": "Police",
+        "start": 0,
+        "end": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,138 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Meet which is a child event type of super class ContactEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Meet which is a child event type of super class ContactEvent
+Arguments:
+Argument 1 -> entity
+Argument 2 -> place
+Argument 3 -> time
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Meet(ContactEvent)
+### Input Text ###
+Afterwards Shalom was to fly on to London for talks with British Prime Minister Tony Blair and Foreign Secretary Jack Straw.
+### Event Trigger ###
+talks
+### Event Arguments ###
+For argument 'Place' extracted spans ['London']
+For argument 'Entity' extracted spans ['Shalom', 'Tony Blair', 'Jack Straw']
+
+Example 2
+#### Event Type ####
+Meet(ContactEvent)
+### Input Text ###
+Vivendi also is holding talks with Viacom, MGM and other buyers interested in acquiring all or parts of its entertainment companies.
+### Event Trigger ###
+talks
+### Event Arguments ###
+For argument 'Entity' extracted spans ['Viacom', 'MGM', 'buyers', 'Vivendi']
+
+Example 3
+#### Event Type ####
+Meet(ContactEvent)
+### Input Text ###
+In a renewed mediation attempt, Egyptian envoys have been holding meetings in Gaza and Damascus in recent days with leaders of the militant groups.
+### Event Trigger ###
+meetings
+### Event Arguments ###
+For argument 'Place' extracted spans ['Gaza', 'Damascus']
+For argument 'Entity' extracted spans ['envoys', 'leaders']
+
+Example 4
+#### Event Type ####
+Meet(ContactEvent)
+### Input Text ###
+at a white house gathering of aids activists and lawmakers from around the world, the president said hir plan could prevent 7 million new hiv infections -- and treat at least 2 million people over the next decade.
+### Event Trigger ###
+gathering
+### Event Arguments ###
+For argument 'Place' extracted spans ['white house']
+For argument 'Entity' extracted spans ['activists', 'lawmakers', 'president']
+
+Example 5
+#### Event Type ####
+Meet(ContactEvent)
+### Input Text ###
+they're the crew of the "uss harry s. truman." they have reunited with their families and friends, at the aircraft carrier's home port in norfolk, virginia.
+### Event Trigger ###
+reunited
+### Event Arguments ###
+For argument 'Place' extracted spans ['port']
+For argument 'Entity' extracted spans ['they', 'families', 'friends']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+PhoneWrite(ContactEvent)
+### Input Text ###
+Welch specifically is seeking performance evaluations, correspondence between his estranged wife and partners while she worked at the law firm's office in London, and documents related to her prospects of becoming a partner.
+### Event Trigger ###
+correspondence
+### Event Arguments ###
+For argument 'Place' extracted spans ['office']
+For argument 'Entity' extracted spans ['wife', 'partners']

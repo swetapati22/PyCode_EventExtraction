@@ -1,0 +1,40 @@
+[
+  {
+    "id": "AGGRESSIVEVOICEDAILY_20041223.1449-EV1-1",
+    "text": "Of course outspoken organizations such as Planned Parenthood, which gives a lot of money to Democrats, will fight with everything they've got to keep the Democratic platform as liberal as possible.",
+    "doc_id": "AGGRESSIVEVOICEDAILY_20041223.1449",
+    "wnd_id": "AGGRESSIVEVOICEDAILY_20041223.1449-11",
+    "pycode_event_type": "TransferMoney(TransactionEvent)",
+    "event_main_type": "Transaction",
+    "event_subtype": "Transfer-Money",
+    "event_type": "Transaction:Transfer-Money",
+    "trigger": {
+      "text": "gives",
+      "start": 10,
+      "end": 11
+    },
+    "arguments": [
+      {
+        "entity_id": "AGGRESSIVEVOICEDAILY_20041223.1449-E10-19",
+        "role": "Giver",
+        "text": "Planned Parenthood",
+        "start": 6,
+        "end": 8
+      },
+      {
+        "entity_id": "AGGRESSIVEVOICEDAILY_20041223.1449-E13-20",
+        "role": "Beneficiary",
+        "text": "Democrats",
+        "start": 16,
+        "end": 17
+      },
+      {
+        "entity_id": "AGGRESSIVEVOICEDAILY_20041223.1449-E13-20",
+        "role": "Recipient",
+        "text": "Democrats",
+        "start": 16,
+        "end": 17
+      }
+    ]
+  }
+]

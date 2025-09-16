@@ -1,0 +1,194 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Die which is a child event type of super class LifeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Die which is a child event type of super class LifeEvent
+Arguments:
+Argument 1 -> time
+Argument 2 -> place
+Argument 3 -> instrument
+Argument 4 -> victim
+Argument 5 -> person
+Argument 6 -> agent
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Die(LifeEvent)
+### Input Text ###
+Five Iraqi civilians, including a woman, were killed Monday when their houses were hit by a missile fired by the US-led coalition warplanes, witnesses said.
+### Event Trigger ###
+killed
+### Event Arguments ###
+For argument 'Instrument' extracted spans ['missile']
+For argument 'Victim' extracted spans ['civilians', 'woman']
+For argument 'Agent' extracted spans ['coalition']
+For argument 'Place' extracted spans ['houses']
+
+Example 2
+#### Event Type ####
+Die(LifeEvent)
+### Input Text ###
+ask any american marine and they'll tell you they'll do anything possible to recover the bodies of fallen comrades.
+### Event Trigger ###
+fallen
+### Event Arguments ###
+For argument 'Person' extracted spans ['comrades']
+
+Example 3
+#### Event Type ####
+Die(LifeEvent)
+### Input Text ###
+walt rodgers, 3-7th cavalry says iraqi missile hit operation center for 2nd brigade 3rd infantry zrigs south baghdad, at least four dead, two soldiers and two journalists.
+### Event Trigger ###
+dead
+### Event Arguments ###
+For argument 'Victim' extracted spans ['journalists', 'four', 'soldiers']
+For argument 'Place' extracted spans ['center']
+For argument 'Instrument' extracted spans ['missile']
+
+Example 4
+#### Event Type ####
+Die(LifeEvent)
+### Input Text ###
+At a nearby hotel, two other journalists, a photographer from Reuters and another from Tele 5 Spain died, another case, CENTCOM says, of coalition forces returning fire.
+### Event Trigger ###
+died
+### Event Arguments ###
+For argument 'Victim' extracted spans ['journalists', 'photographer', 'another']
+For argument 'Agent' extracted spans ['forces']
+For argument 'Place' extracted spans ['hotel']
+
+Example 5
+#### Event Type ####
+Die(LifeEvent)
+### Input Text ###
+Allied successes were marred by the collision of two Royal Navy helicopters over the Persian Gulf in which all six British crew members and one American were killed.
+### Event Trigger ###
+killed
+### Event Arguments ###
+For argument 'Instrument' extracted spans ['helicopters']
+For argument 'Victim' extracted spans ['members', 'American']
+For argument 'Place' extracted spans ['Persian Gulf']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+MergeOrg(BusinessEvent)
+### Input Text ###
+In the latest edition, staff writer Jeremy M. Lazarus reports that the Legislative Black Caucus celebrated killing a bill that would have merged the Department of Minority Business Enterprise (DMBE) with the Department of Business Assistance (DBA).
+### Event Trigger ###
+merged
+### Event Arguments ###
+For argument 'Org' extracted spans ['Department of Minority Business Enterprise', 'Department of Business Assistance']
+
+Example 7
+#### Event Type ####
+ReleaseParole(JusticeEvent)
+### Input Text ###
+he called the case and i'm quoting now, a judge's worst nightmare, but he noted that maryland parole boards and the facility where michael serious was held, the institution made what the judge called the final decision on whether to release serious.
+### Event Trigger ###
+release
+### Event Arguments ###
+For argument 'Person' extracted spans ['serious']
+For argument 'Entity' extracted spans ['boards', 'facility']
+
+Example 8
+#### Event Type ####
+Transport(MovementEvent)
+### Input Text ###
+In last year's trial, the paper was convicted of defaming the government for publishing that trains running to and from southern Sudan were used to transport abducted women and children.
+### Event Trigger ###
+transport
+### Event Arguments ###
+For argument 'Vehicle' extracted spans ['trains']
+For argument 'Artifact' extracted spans ['women', 'children']
+For argument 'Destination' extracted spans ['Sudan']
+For argument 'Origin' extracted spans ['Sudan']
+
+Example 9
+#### Event Type ####
+TransferOwnership(TransactionEvent)
+### Input Text ###
+Mirjana Markovic, the power behind the scenes during Milosevic's 13-year reign, is accused of illegally providing their grandson's nanny with a state-owned luxury apartment in Belgrade in 2000.
+### Event Trigger ###
+providing
+### Event Arguments ###
+For argument 'Beneficiary' extracted spans ['nanny']
+For argument 'Artifact' extracted spans ['apartment']
+For argument 'Seller' extracted spans ['Mirjana Markovic']
+For argument 'Place' extracted spans ['Belgrade']
+
+Example 10
+#### Event Type ####
+TransferMoney(TransactionEvent)
+### Input Text ###
+Of course outspoken organizations such as Planned Parenthood, which gives a lot of money to Democrats, will fight with everything they've got to keep the Democratic platform as liberal as possible.
+### Event Trigger ###
+gives
+### Event Arguments ###
+For argument 'Giver' extracted spans ['Planned Parenthood']
+For argument 'Beneficiary' extracted spans ['Democrats']
+For argument 'Recipient' extracted spans ['Democrats']

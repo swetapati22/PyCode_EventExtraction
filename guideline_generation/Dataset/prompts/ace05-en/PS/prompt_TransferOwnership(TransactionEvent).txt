@@ -1,0 +1,152 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type TransferOwnership which is a child event type of super class TransactionEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+TransferOwnership which is a child event type of super class TransactionEvent
+Arguments:
+Argument 1 -> giver
+Argument 2 -> thing
+Argument 3 -> recipient
+Argument 4 -> time
+Argument 5 -> price
+Argument 6 -> artifact
+Argument 7 -> beneficiary
+Argument 8 -> buyer
+Argument 9 -> place
+Argument 10 -> seller
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+TransferOwnership(TransactionEvent)
+### Input Text ###
+Mirjana Markovic, the power behind the scenes during Milosevic's 13-year reign, is accused of illegally providing their grandson's nanny with a state-owned luxury apartment in Belgrade in 2000.
+### Event Trigger ###
+providing
+### Event Arguments ###
+For argument 'Beneficiary' extracted spans ['nanny']
+For argument 'Artifact' extracted spans ['apartment']
+For argument 'Seller' extracted spans ['Mirjana Markovic']
+For argument 'Place' extracted spans ['Belgrade']
+
+Example 2
+#### Event Type ####
+TransferOwnership(TransactionEvent)
+### Input Text ###
+A U.S. military official in Seoul, speaking on condition of anonymity, said Tuesday North Korea is believed to have exported US$580 million worth of missiles to Iran, Pakistan, Libya, Syria, Egypt, Yemen and the United Arab Emirates in 2001.
+### Event Trigger ###
+exported
+### Event Arguments ###
+For argument 'Artifact' extracted spans ['missiles']
+For argument 'Seller' extracted spans ['North Korea']
+For argument 'Buyer' extracted spans ['Iran', 'Pakistan', 'Libya', 'Syria', 'Egypt', 'Yemen', 'United Arab Emirates']
+
+Example 3
+#### Event Type ####
+TransferOwnership(TransactionEvent)
+### Input Text ###
+Vivendi also is holding talks with Viacom, MGM and other buyers interested in acquiring all or parts of its entertainment companies.
+### Event Trigger ###
+acquiring
+### Event Arguments ###
+For argument 'Artifact' extracted spans ['all', 'parts']
+For argument 'Seller' extracted spans ['Vivendi']
+For argument 'Buyer' extracted spans ['Viacom', 'MGM', 'buyers']
+
+Example 4
+#### Event Type ####
+TransferOwnership(TransactionEvent)
+### Input Text ###
+Diller also is believed to be interested in his own bid for one or more of the entertainment unit's assets, most likely the film studio.
+### Event Trigger ###
+bid
+### Event Arguments ###
+For argument 'Artifact' extracted spans ['one', 'more', 'studio']
+For argument 'Seller' extracted spans ['unit']
+For argument 'Buyer' extracted spans ['Diller']
+
+Example 5
+#### Event Type ####
+TransferOwnership(TransactionEvent)
+### Input Text ###
+Cash-strapped Vivendi wants to sell Universal Studios, its Universal theme parks and television production company.
+### Event Trigger ###
+sell
+### Event Arguments ###
+For argument 'Artifact' extracted spans ['Universal Studios', 'parks', 'company']
+For argument 'Seller' extracted spans ['Vivendi']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+TransferMoney(TransactionEvent)
+### Input Text ###
+Of course outspoken organizations such as Planned Parenthood, which gives a lot of money to Democrats, will fight with everything they've got to keep the Democratic platform as liberal as possible.
+### Event Trigger ###
+gives
+### Event Arguments ###
+For argument 'Giver' extracted spans ['Planned Parenthood']
+For argument 'Beneficiary' extracted spans ['Democrats']
+For argument 'Recipient' extracted spans ['Democrats']

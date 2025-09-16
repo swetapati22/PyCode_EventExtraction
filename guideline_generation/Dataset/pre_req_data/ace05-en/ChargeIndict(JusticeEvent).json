@@ -1,0 +1,40 @@
+[
+  {
+    "id": "APW_ENG_20030411.0304-EV1-1",
+    "text": "The lawyer of former Zambian president Frederick Chiluba was reprimanded by a Lusaka magistrate when his client failed to appear in court on theft charges Friday.",
+    "doc_id": "APW_ENG_20030411.0304",
+    "wnd_id": "APW_ENG_20030411.0304-1",
+    "pycode_event_type": "ChargeIndict(JusticeEvent)",
+    "event_main_type": "Justice",
+    "event_subtype": "Charge-Indict",
+    "event_type": "Justice:Charge-Indict",
+    "trigger": {
+      "text": "charges",
+      "start": 24,
+      "end": 25
+    },
+    "arguments": [
+      {
+        "entity_id": "APW_ENG_20030411.0304-E8-39",
+        "role": "Defendant",
+        "text": "client",
+        "start": 16,
+        "end": 17
+      },
+      {
+        "entity_id": "APW_ENG_20030411.0304-E5-12",
+        "role": "Prosecutor",
+        "text": "magistrate",
+        "start": 13,
+        "end": 14
+      },
+      {
+        "entity_id": "APW_ENG_20030411.0304-E19-10",
+        "role": "Place",
+        "text": "court",
+        "start": 21,
+        "end": 22
+      }
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "AFP_ENG_20030327.0022-EV2-1",
+    "text": "Indonesia will delay the execution of six convicts including an Indian on death row after five of them appealed to the Supreme Court for a second review, prosecutors said Thursday.",
+    "doc_id": "AFP_ENG_20030327.0022",
+    "wnd_id": "AFP_ENG_20030327.0022-1",
+    "pycode_event_type": "Appeal(JusticeEvent)",
+    "event_main_type": "Justice",
+    "event_subtype": "Appeal",
+    "event_type": "Justice:Appeal",
+    "trigger": {
+      "text": "appealed",
+      "start": 18,
+      "end": 19
+    },
+    "arguments": [
+      {
+        "entity_id": "AFP_ENG_20030327.0022-E15-1",
+        "role": "Place",
+        "text": "Indonesia",
+        "start": 0,
+        "end": 1
+      },
+      {
+        "entity_id": "AFP_ENG_20030327.0022-E39-54",
+        "role": "Adjudicator",
+        "text": "Supreme Court",
+        "start": 21,
+        "end": 23
+      },
+      {
+        "entity_id": "AFP_ENG_20030327.0022-E38-8",
+        "role": "Plaintiff",
+        "text": "five",
+        "start": 15,
+        "end": 16
+      }
+    ]
+  }
+]

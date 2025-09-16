@@ -1,0 +1,40 @@
+[
+  {
+    "id": "rec.games.chess.politics_20041216.1047-EV1-1",
+    "text": "Everyone has heard the story: Beatriz Marinello was elected USCF President on August 11, 2003 in Los Angeles.",
+    "doc_id": "rec.games.chess.politics_20041216.1047",
+    "wnd_id": "rec.games.chess.politics_20041216.1047-4",
+    "pycode_event_type": "Elect(PersonnelEvent)",
+    "event_main_type": "Personnel",
+    "event_subtype": "Elect",
+    "event_type": "Personnel:Elect",
+    "trigger": {
+      "text": "elected",
+      "start": 9,
+      "end": 10
+    },
+    "arguments": [
+      {
+        "entity_id": "rec.games.chess.politics_20041216.1047-E39-86",
+        "role": "Person",
+        "text": "Beatriz Marinello",
+        "start": 6,
+        "end": 8
+      },
+      {
+        "entity_id": "rec.games.chess.politics_20041216.1047-E16-108",
+        "role": "Place",
+        "text": "Los Angeles",
+        "start": 18,
+        "end": 20
+      },
+      {
+        "entity_id": "rec.games.chess.politics_20041216.1047-E47-107",
+        "role": "Entity",
+        "text": "USCF",
+        "start": 10,
+        "end": 11
+      }
+    ]
+  }
+]

@@ -1,0 +1,127 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type ChargeIndict which is a child event type of super class JusticeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+ChargeIndict which is a child event type of super class JusticeEvent
+Arguments:
+Argument 1 -> adjudicator
+Argument 2 -> prosecutor
+Argument 3 -> defendant
+Argument 4 -> place
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+The lawyer of former Zambian president Frederick Chiluba was reprimanded by a Lusaka magistrate when his client failed to appear in court on theft charges Friday.
+### Event Trigger ###
+charges
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['client']
+For argument 'Prosecutor' extracted spans ['magistrate']
+For argument 'Place' extracted spans ['court']
+
+Example 2
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+leung's lawyers wasted little time responding to the grand jury indictment.
+### Event Trigger ###
+indictment
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['jury']
+For argument 'Defendant' extracted spans ['leung', 'lawyers']
+
+Example 3
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+moving on now, in upstate new york stock exchange criminal charges have been filed in last month's fraternity hazing death at platsberg state university of new york.
+### Event Trigger ###
+charges
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['fraternity', 'platsberg state university']
+For argument 'Place' extracted spans ['new york', 'new york']
+
+Example 4
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+The Belgrade district court said that Markovic will be tried along with 10 other Milosevic-era officials who face similar charges of ``inappropriate use of state property'' that carry a sentence of up to five years in jail.
+### Event Trigger ###
+charges
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['Markovic', 'officials']
+For argument 'Place' extracted spans ['Belgrade']
+
+Example 5
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+after pleading not guilty to a laundry list of charges brought by the justice department and the sec, insider trading, obstruction of justice, conspiracy to hide what they say is an illegal stock sale, we're talking about 4,000 shares of stock that netted her about $225,000.
+### Event Trigger ###
+charges
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['her']
+For argument 'Prosecutor' extracted spans ['justice department', 'sec']

@@ -1,0 +1,132 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Die which is a child event type of super class LifeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Die which is a child event type of super class LifeEvent
+Arguments:
+Argument 1 -> time
+Argument 2 -> place
+Argument 3 -> instrument
+Argument 4 -> victim
+Argument 5 -> person
+Argument 6 -> agent
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Die(LifeEvent)
+### Input Text ###
+Five Iraqi civilians, including a woman, were killed Monday when their houses were hit by a missile fired by the US-led coalition warplanes, witnesses said.
+### Event Trigger ###
+killed
+### Event Arguments ###
+For argument 'Instrument' extracted spans ['missile']
+For argument 'Victim' extracted spans ['civilians', 'woman']
+For argument 'Agent' extracted spans ['coalition']
+For argument 'Place' extracted spans ['houses']
+
+Example 2
+#### Event Type ####
+Die(LifeEvent)
+### Input Text ###
+ask any american marine and they'll tell you they'll do anything possible to recover the bodies of fallen comrades.
+### Event Trigger ###
+fallen
+### Event Arguments ###
+For argument 'Person' extracted spans ['comrades']
+
+Example 3
+#### Event Type ####
+Die(LifeEvent)
+### Input Text ###
+walt rodgers, 3-7th cavalry says iraqi missile hit operation center for 2nd brigade 3rd infantry zrigs south baghdad, at least four dead, two soldiers and two journalists.
+### Event Trigger ###
+dead
+### Event Arguments ###
+For argument 'Victim' extracted spans ['journalists', 'four', 'soldiers']
+For argument 'Place' extracted spans ['center']
+For argument 'Instrument' extracted spans ['missile']
+
+Example 4
+#### Event Type ####
+Die(LifeEvent)
+### Input Text ###
+At a nearby hotel, two other journalists, a photographer from Reuters and another from Tele 5 Spain died, another case, CENTCOM says, of coalition forces returning fire.
+### Event Trigger ###
+died
+### Event Arguments ###
+For argument 'Victim' extracted spans ['journalists', 'photographer', 'another']
+For argument 'Agent' extracted spans ['forces']
+For argument 'Place' extracted spans ['hotel']
+
+Example 5
+#### Event Type ####
+Die(LifeEvent)
+### Input Text ###
+Allied successes were marred by the collision of two Royal Navy helicopters over the Persian Gulf in which all six British crew members and one American were killed.
+### Event Trigger ###
+killed
+### Event Arguments ###
+For argument 'Instrument' extracted spans ['helicopters']
+For argument 'Victim' extracted spans ['members', 'American']
+For argument 'Place' extracted spans ['Persian Gulf']

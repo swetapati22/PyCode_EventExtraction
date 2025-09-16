@@ -1,0 +1,54 @@
+[
+  {
+    "id": "APW_ENG_20030510.0228-EV12-1",
+    "text": "In last year's trial, the paper was convicted of defaming the government for publishing that trains running to and from southern Sudan were used to transport abducted women and children.",
+    "doc_id": "APW_ENG_20030510.0228",
+    "wnd_id": "APW_ENG_20030510.0228-16",
+    "pycode_event_type": "Transport(MovementEvent)",
+    "event_main_type": "Movement",
+    "event_subtype": "Transport",
+    "event_type": "Movement:Transport",
+    "trigger": {
+      "text": "transport",
+      "start": 27,
+      "end": 28
+    },
+    "arguments": [
+      {
+        "entity_id": "APW_ENG_20030510.0228-E16-42",
+        "role": "Vehicle",
+        "text": "trains",
+        "start": 17,
+        "end": 18
+      },
+      {
+        "entity_id": "APW_ENG_20030510.0228-E19-44",
+        "role": "Artifact",
+        "text": "women",
+        "start": 29,
+        "end": 30
+      },
+      {
+        "entity_id": "APW_ENG_20030510.0228-E20-45",
+        "role": "Artifact",
+        "text": "children",
+        "start": 31,
+        "end": 32
+      },
+      {
+        "entity_id": "APW_ENG_20030510.0228-E18-43",
+        "role": "Destination",
+        "text": "Sudan",
+        "start": 23,
+        "end": 24
+      },
+      {
+        "entity_id": "APW_ENG_20030510.0228-E18-43",
+        "role": "Origin",
+        "text": "Sudan",
+        "start": 23,
+        "end": 24
+      }
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type PhoneWrite which is a child event type of super class ContactEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+PhoneWrite which is a child event type of super class ContactEvent
+Arguments:
+Argument 1 -> entity
+Argument 2 -> place
+Argument 3 -> time
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+PhoneWrite(ContactEvent)
+### Input Text ###
+Welch specifically is seeking performance evaluations, correspondence between his estranged wife and partners while she worked at the law firm's office in London, and documents related to her prospects of becoming a partner.
+### Event Trigger ###
+correspondence
+### Event Arguments ###
+For argument 'Place' extracted spans ['office']
+For argument 'Entity' extracted spans ['wife', 'partners']
+
+Example 2
+#### Event Type ####
+PhoneWrite(ContactEvent)
+### Input Text ###
+couriers delivered the letters to locations including africa, asia and the middle east.
+### Event Trigger ###
+delivered
+### Event Arguments ###
+For argument 'Place' extracted spans ['africa', 'asia', 'middle east']
+
+Example 3
+#### Event Type ####
+PhoneWrite(ContactEvent)
+### Input Text ###
+the 19-year-old army private spoke to her parents yesterday pie phone from a hospital in germany.
+### Event Trigger ###
+spoke
+### Event Arguments ###
+For argument 'Place' extracted spans ['hospital']
+For argument 'Entity' extracted spans ['private', 'parents']
+
+Example 4
+#### Event Type ####
+PhoneWrite(ContactEvent)
+### Input Text ###
+I -- I'm calling you from New York City, Paul, it's a pleasure to meet you.
+### Event Trigger ###
+calling
+### Event Arguments ###
+For argument 'Place' extracted spans ['New York City']
+For argument 'Entity' extracted spans ['I', 'you']
+
+Example 5
+#### Event Type ####
+PhoneWrite(ContactEvent)
+### Input Text ###
+He sent several letters to the police and the media during that time.
+### Event Trigger ###
+letters
+### Event Arguments ###
+For argument 'Entity' extracted spans ['He', 'police', 'media']

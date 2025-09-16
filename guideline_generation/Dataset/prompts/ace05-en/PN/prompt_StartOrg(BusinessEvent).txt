@@ -1,0 +1,190 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type StartOrg which is a child event type of super class BusinessEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+StartOrg which is a child event type of super class BusinessEvent
+Arguments:
+Argument 1 -> org
+Argument 2 -> place
+Argument 3 -> agent
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+StartOrg(BusinessEvent)
+### Input Text ###
+A U.S.-sponsored forum that brought Iraqi opposition leaders together to shape the country's postwar government began Tuesday with a U.S. promise not to rule Iraq and concluded with an agreement to meet again in 10 days.
+### Event Trigger ###
+shape
+### Event Arguments ###
+For argument 'Org' extracted spans ['government']
+For argument 'Agent' extracted spans ['U.S', 'leaders']
+For argument 'Place' extracted spans ['Iraq']
+
+Example 2
+#### Event Type ####
+StartOrg(BusinessEvent)
+### Input Text ###
+The Daily Planet Ltd, about to become the first brothel to list on the Australian Stock Exchange, plans to follow up its May Day launching by opening a "sex Disneyland" here, the Melbourne-based bordello announced Wednesday.
+### Event Trigger ###
+opening
+### Event Arguments ###
+For argument 'Org' extracted spans ['Disneyland']
+For argument 'Agent' extracted spans ['Daily Planet Ltd']
+For argument 'Place' extracted spans ['here']
+
+Example 3
+#### Event Type ####
+StartOrg(BusinessEvent)
+### Input Text ###
+"Prostitution is completely decriminalised in Sydney and we are going to build a monster," he said.
+### Event Trigger ###
+build
+### Event Arguments ###
+For argument 'Org' extracted spans ['monster']
+For argument 'Agent' extracted spans ['we']
+For argument 'Place' extracted spans ['Sydney']
+
+Example 4
+#### Event Type ####
+StartOrg(BusinessEvent)
+### Input Text ###
+"We want a complete one-stop adult venue -- we want a complete adult venue with adult cinemas, adult shops... we have found much bigger premises in a much better location to create a sex Disneyland."
+### Event Trigger ###
+create
+### Event Arguments ###
+For argument 'Org' extracted spans ['Disneyland']
+For argument 'Agent' extracted spans ['we']
+For argument 'Place' extracted spans ['premises']
+
+Example 5
+#### Event Type ####
+StartOrg(BusinessEvent)
+### Input Text ###
+Major US insurance group AIG is in the final stage of talks to take over General Electric's Japanese life insurance arm in a deal to create Japan's sixth largest life insurer, reports said Wednesday.
+### Event Trigger ###
+create
+### Event Arguments ###
+For argument 'Org' extracted spans ['insurer']
+For argument 'Place' extracted spans ['Japan']
+For argument 'Agent' extracted spans ['AIG']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+ArrestJail(JusticeEvent)
+### Input Text ###
+Police arrested her in Abilene, Texas, Saturday where she had moved with a friend June 2.
+### Event Trigger ###
+arrested
+### Event Arguments ###
+For argument 'Person' extracted spans ['her']
+For argument 'Place' extracted spans ['Abilene']
+For argument 'Agent' extracted spans ['Police']
+
+Example 7
+#### Event Type ####
+Appeal(JusticeEvent)
+### Input Text ###
+Indonesia will delay the execution of six convicts including an Indian on death row after five of them appealed to the Supreme Court for a second review, prosecutors said Thursday.
+### Event Trigger ###
+appealed
+### Event Arguments ###
+For argument 'Place' extracted spans ['Indonesia']
+For argument 'Adjudicator' extracted spans ['Supreme Court']
+For argument 'Plaintiff' extracted spans ['five']
+
+Example 8
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+worldcom once employed 80,000 people and went broke on the largest corporate bankruptcy in the united states.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Place' extracted spans ['united states']
+For argument 'Org' extracted spans ['worldcom']
+
+Example 9
+#### Event Type ####
+Meet(ContactEvent)
+### Input Text ###
+Afterwards Shalom was to fly on to London for talks with British Prime Minister Tony Blair and Foreign Secretary Jack Straw.
+### Event Trigger ###
+talks
+### Event Arguments ###
+For argument 'Place' extracted spans ['London']
+For argument 'Entity' extracted spans ['Shalom', 'Tony Blair', 'Jack Straw']
+
+Example 10
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+and the pope will reportedly name a new head of the troubled boston archdiocese this week.
+### Event Trigger ###
+name
+### Event Arguments ###
+For argument 'Person' extracted spans ['head']
+For argument 'Agent' extracted spans ['pope']

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "misc.legal.moderated_20041202.1648-EV17-1",
+    "text": "The waiver of extradition that she signed simply means that if she skips out and goes to another state, she can't contest the right of the original court to have her hauled back to its jurisdiction, and that the court won't have to initiate the time-consuming process of extraditing her.",
+    "doc_id": "misc.legal.moderated_20041202.1648",
+    "wnd_id": "misc.legal.moderated_20041202.1648-15",
+    "pycode_event_type": "Extradite(JusticeEvent)",
+    "event_main_type": "Justice",
+    "event_subtype": "Extradite",
+    "event_type": "Justice:Extradite",
+    "trigger": {
+      "text": "extradition",
+      "start": 3,
+      "end": 4
+    },
+    "arguments": [
+      {
+        "entity_id": "misc.legal.moderated_20041202.1648-E11-30",
+        "role": "Person",
+        "text": "she",
+        "start": 5,
+        "end": 6
+      },
+      {
+        "entity_id": "misc.legal.moderated_20041202.1648-E7-32",
+        "role": "Origin",
+        "text": "state",
+        "start": 18,
+        "end": 19
+      },
+      {
+        "entity_id": "misc.legal.moderated_20041202.1648-E36-138",
+        "role": "Destination",
+        "text": "jurisdiction",
+        "start": 36,
+        "end": 37
+      },
+      {
+        "entity_id": "misc.legal.moderated_20041202.1648-E34-128",
+        "role": "Agent",
+        "text": "court",
+        "start": 28,
+        "end": 29
+      }
+    ]
+  }
+]

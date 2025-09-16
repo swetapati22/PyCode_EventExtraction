@@ -1,0 +1,47 @@
+[
+  {
+    "id": "APW_ENG_20030306.0191-EV4-1",
+    "text": "Mirjana Markovic, the power behind the scenes during Milosevic's 13-year reign, is accused of illegally providing their grandson's nanny with a state-owned luxury apartment in Belgrade in 2000.",
+    "doc_id": "APW_ENG_20030306.0191",
+    "wnd_id": "APW_ENG_20030306.0191-2",
+    "pycode_event_type": "TransferOwnership(TransactionEvent)",
+    "event_main_type": "Transaction",
+    "event_subtype": "Transfer-Ownership",
+    "event_type": "Transaction:Transfer-Ownership",
+    "trigger": {
+      "text": "providing",
+      "start": 20,
+      "end": 21
+    },
+    "arguments": [
+      {
+        "entity_id": "APW_ENG_20030306.0191-E30-53",
+        "role": "Beneficiary",
+        "text": "nanny",
+        "start": 24,
+        "end": 25
+      },
+      {
+        "entity_id": "APW_ENG_20030306.0191-E34-57",
+        "role": "Artifact",
+        "text": "apartment",
+        "start": 31,
+        "end": 32
+      },
+      {
+        "entity_id": "APW_ENG_20030306.0191-E16-50",
+        "role": "Seller",
+        "text": "Mirjana Markovic",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "entity_id": "APW_ENG_20030306.0191-E1-58",
+        "role": "Place",
+        "text": "Belgrade",
+        "start": 33,
+        "end": 34
+      }
+    ]
+  }
+]

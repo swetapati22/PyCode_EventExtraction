@@ -1,0 +1,47 @@
+[
+  {
+    "id": "AFP_ENG_20030514.0706-EV3-1",
+    "text": "Afterwards Shalom was to fly on to London for talks with British Prime Minister Tony Blair and Foreign Secretary Jack Straw.",
+    "doc_id": "AFP_ENG_20030514.0706",
+    "wnd_id": "AFP_ENG_20030514.0706-9",
+    "pycode_event_type": "Meet(ContactEvent)",
+    "event_main_type": "Contact",
+    "event_subtype": "Meet",
+    "event_type": "Contact:Meet",
+    "trigger": {
+      "text": "talks",
+      "start": 9,
+      "end": 10
+    },
+    "arguments": [
+      {
+        "entity_id": "AFP_ENG_20030514.0706-E14-26",
+        "role": "Place",
+        "text": "London",
+        "start": 7,
+        "end": 8
+      },
+      {
+        "entity_id": "AFP_ENG_20030514.0706-E10-25",
+        "role": "Entity",
+        "text": "Shalom",
+        "start": 1,
+        "end": 2
+      },
+      {
+        "entity_id": "AFP_ENG_20030514.0706-E15-30",
+        "role": "Entity",
+        "text": "Tony Blair",
+        "start": 14,
+        "end": 16
+      },
+      {
+        "entity_id": "AFP_ENG_20030514.0706-E17-34",
+        "role": "Entity",
+        "text": "Jack Straw",
+        "start": 19,
+        "end": 21
+      }
+    ]
+  }
+]

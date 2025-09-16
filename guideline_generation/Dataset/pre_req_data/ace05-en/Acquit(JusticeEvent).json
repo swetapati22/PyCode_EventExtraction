@@ -1,0 +1,33 @@
+[
+  {
+    "id": "AFP_ENG_20030427.0118-EV9-1",
+    "text": "The Pakistani supreme court last year aquitted Ayub Masih, who had denied uttering any word against Islam or the Prophet Mohammad.",
+    "doc_id": "AFP_ENG_20030427.0118",
+    "wnd_id": "AFP_ENG_20030427.0118-7",
+    "pycode_event_type": "Acquit(JusticeEvent)",
+    "event_main_type": "Justice",
+    "event_subtype": "Acquit",
+    "event_type": "Justice:Acquit",
+    "trigger": {
+      "text": "aquitted",
+      "start": 6,
+      "end": 7
+    },
+    "arguments": [
+      {
+        "entity_id": "AFP_ENG_20030427.0118-E8-31",
+        "role": "Defendant",
+        "text": "Ayub Masih",
+        "start": 7,
+        "end": 9
+      },
+      {
+        "entity_id": "AFP_ENG_20030427.0118-E14-29",
+        "role": "Adjudicator",
+        "text": "court",
+        "start": 3,
+        "end": 4
+      }
+    ]
+  }
+]

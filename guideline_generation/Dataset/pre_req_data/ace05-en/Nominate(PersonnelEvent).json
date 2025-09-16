@@ -1,0 +1,33 @@
+[
+  {
+    "id": "CNN_ENG_20030630_075848.7-EV1-1",
+    "text": "and the pope will reportedly name a new head of the troubled boston archdiocese this week.",
+    "doc_id": "CNN_ENG_20030630_075848.7",
+    "wnd_id": "CNN_ENG_20030630_075848.7-0",
+    "pycode_event_type": "Nominate(PersonnelEvent)",
+    "event_main_type": "Personnel",
+    "event_subtype": "Nominate",
+    "event_type": "Personnel:Nominate",
+    "trigger": {
+      "text": "name",
+      "start": 5,
+      "end": 6
+    },
+    "arguments": [
+      {
+        "entity_id": "CNN_ENG_20030630_075848.7-E2-2",
+        "role": "Person",
+        "text": "head",
+        "start": 8,
+        "end": 9
+      },
+      {
+        "entity_id": "CNN_ENG_20030630_075848.7-E1-1",
+        "role": "Agent",
+        "text": "pope",
+        "start": 2,
+        "end": 3
+      }
+    ]
+  }
+]

@@ -1,0 +1,192 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type EndPosition which is a child event type of super class PersonnelEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+EndPosition which is a child event type of super class PersonnelEvent
+Arguments:
+Argument 1 -> time
+Argument 2 -> entity
+Argument 3 -> position
+Argument 4 -> place
+Argument 5 -> person
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+EndPosition(PersonnelEvent)
+### Input Text ###
+Putin, who enjoyed a warm relationship with former Chinese president Jiang Zeming, has made efforts to nurture ties with Hu and was the first world leader to go to Beijing to meet him in December when he was president-in-waiting.
+### Event Trigger ###
+former
+### Event Arguments ###
+For argument 'Person' extracted spans ['president']
+For argument 'Place' extracted spans ['Chinese']
+For argument 'Entity' extracted spans ['Chinese']
+
+Example 2
+#### Event Type ####
+EndPosition(PersonnelEvent)
+### Input Text ###
+As well as previously holding senior positions at Barclays Bank, BZW and Kleinwort Benson, McCarthy was formerly a top civil servant at the Department of Trade and Industry.
+### Event Trigger ###
+previously
+### Event Arguments ###
+For argument 'Person' extracted spans ['McCarthy']
+For argument 'Entity' extracted spans ['Barclays Bank', 'BZW', 'Kleinwort Benson']
+
+Example 3
+#### Event Type ####
+EndPosition(PersonnelEvent)
+### Input Text ###
+One such activist is Mao Hengfeng, who was dismissed in 1988 from her job at a Shanghai soap factory after becoming pregnant a second time.
+### Event Trigger ###
+dismissed
+### Event Arguments ###
+For argument 'Place' extracted spans ['Shanghai']
+For argument 'Entity' extracted spans ['factory']
+For argument 'Person' extracted spans ['her']
+
+Example 4
+#### Event Type ####
+EndPosition(PersonnelEvent)
+### Input Text ###
+Her name is Janine Beck, she is from Tucson, AZ, and she most recently has been the team leader for Landmark Education programs in Tucson (the title is Source Person).
+### Event Trigger ###
+been
+### Event Arguments ###
+For argument 'Person' extracted spans ['she']
+For argument 'Place' extracted spans ['Tucson']
+For argument 'Entity' extracted spans ['Landmark Education']
+
+Example 5
+#### Event Type ####
+EndPosition(PersonnelEvent)
+### Input Text ###
+Former Arkansas Governor and U.S. Senator Dale Bumpers has just published a memoir called "The Best Lawyer in a One-Lawyer Town."
+### Event Trigger ###
+Former
+### Event Arguments ###
+For argument 'Person' extracted spans ['Dale Bumpers']
+For argument 'Entity' extracted spans ['Arkansas', 'U.S']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+worldcom once employed 80,000 people and went broke on the largest corporate bankruptcy in the united states.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Place' extracted spans ['united states']
+For argument 'Org' extracted spans ['worldcom']
+
+Example 7
+#### Event Type ####
+Marry(LifeEvent)
+### Input Text ###
+Prison authorities have given the nod for Anwar to be taken home later in the afternoon to marry his eldest daughter, Nurul Izzah, to engineer Raja Ahmad Sharir Iskandar in a traditional Malay ceremony, he said.
+### Event Trigger ###
+marry
+### Event Arguments ###
+For argument 'Person' extracted spans ['daughter', 'Raja Ahmad Sharir Iskandar']
+For argument 'Place' extracted spans ['home']
+
+Example 8
+#### Event Type ####
+TransferOwnership(TransactionEvent)
+### Input Text ###
+Mirjana Markovic, the power behind the scenes during Milosevic's 13-year reign, is accused of illegally providing their grandson's nanny with a state-owned luxury apartment in Belgrade in 2000.
+### Event Trigger ###
+providing
+### Event Arguments ###
+For argument 'Beneficiary' extracted spans ['nanny']
+For argument 'Artifact' extracted spans ['apartment']
+For argument 'Seller' extracted spans ['Mirjana Markovic']
+For argument 'Place' extracted spans ['Belgrade']
+
+Example 9
+#### Event Type ####
+StartOrg(BusinessEvent)
+### Input Text ###
+A U.S.-sponsored forum that brought Iraqi opposition leaders together to shape the country's postwar government began Tuesday with a U.S. promise not to rule Iraq and concluded with an agreement to meet again in 10 days.
+### Event Trigger ###
+shape
+### Event Arguments ###
+For argument 'Org' extracted spans ['government']
+For argument 'Agent' extracted spans ['U.S', 'leaders']
+For argument 'Place' extracted spans ['Iraq']
+
+Example 10
+#### Event Type ####
+Appeal(JusticeEvent)
+### Input Text ###
+Indonesia will delay the execution of six convicts including an Indian on death row after five of them appealed to the Supreme Court for a second review, prosecutors said Thursday.
+### Event Trigger ###
+appealed
+### Event Arguments ###
+For argument 'Place' extracted spans ['Indonesia']
+For argument 'Adjudicator' extracted spans ['Supreme Court']
+For argument 'Plaintiff' extracted spans ['five']

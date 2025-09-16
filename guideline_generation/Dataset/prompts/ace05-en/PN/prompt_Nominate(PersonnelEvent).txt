@@ -1,0 +1,187 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Nominate which is a child event type of super class PersonnelEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Nominate which is a child event type of super class PersonnelEvent
+Arguments:
+Argument 1 -> place
+Argument 2 -> person
+Argument 3 -> agent
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+and the pope will reportedly name a new head of the troubled boston archdiocese this week.
+### Event Trigger ###
+name
+### Event Arguments ###
+For argument 'Person' extracted spans ['head']
+For argument 'Agent' extracted spans ['pope']
+
+Example 2
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+I'd love to call it a classic raid -- he's making an offer for the company, nominating his own board, claiming management can accept one or the other or both, and hinting that if they paid him enough, he'd probably go away.
+### Event Trigger ###
+nominating
+### Event Arguments ###
+For argument 'Person' extracted spans ['board']
+For argument 'Agent' extracted spans ['he']
+
+Example 3
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+In order to improve the epidemic control, Secretary for Social Affairs and Culture Chui Sai On, who has been named director of the SARS task force by the government, has designated representatives from the Health Services and the Center for Disease Prevention and Control to visit neighboring Guangdong Province on Thursday, to learn from Guangdong's experience and know-how in combating SARS, which have been acknowledged by WHO.
+### Event Trigger ###
+named
+### Event Arguments ###
+For argument 'Person' extracted spans ['Chui Sai On']
+For argument 'Agent' extracted spans ['government']
+
+Example 4
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+So any thoughts on who you uh you would name?
+### Event Trigger ###
+name
+### Event Arguments ###
+For argument 'Person' extracted spans ['who']
+For argument 'Agent' extracted spans ['you']
+
+Example 5
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+You know who I would name?
+### Event Trigger ###
+name
+### Event Arguments ###
+For argument 'Person' extracted spans ['who']
+For argument 'Agent' extracted spans ['I']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+BeBorn(LifeEvent)
+### Input Text ###
+Kristin Scott, the mother, told police she gave birth secretly to both babies at her parents' home in Byrds Creek, Richland County, one of unknown sex in April 2001 and the other, a fullterm girl, January 14.
+### Event Trigger ###
+birth
+### Event Arguments ###
+For argument 'Person' extracted spans ['babies', 'one', 'other']
+For argument 'Place' extracted spans ['home']
+
+Example 7
+#### Event Type ####
+TransferOwnership(TransactionEvent)
+### Input Text ###
+Mirjana Markovic, the power behind the scenes during Milosevic's 13-year reign, is accused of illegally providing their grandson's nanny with a state-owned luxury apartment in Belgrade in 2000.
+### Event Trigger ###
+providing
+### Event Arguments ###
+For argument 'Beneficiary' extracted spans ['nanny']
+For argument 'Artifact' extracted spans ['apartment']
+For argument 'Seller' extracted spans ['Mirjana Markovic']
+For argument 'Place' extracted spans ['Belgrade']
+
+Example 8
+#### Event Type ####
+Divorce(LifeEvent)
+### Input Text ###
+Hunter, 34, filed for divorce in Los Angeles Superior Court, citing irreconcilable differences with the 58-year-old rock star to whom she has been married for nearly 13 years.
+### Event Trigger ###
+divorce
+### Event Arguments ###
+For argument 'Person' extracted spans ['Hunter', 'star']
+For argument 'Place' extracted spans ['Los Angeles']
+
+Example 9
+#### Event Type ####
+ArrestJail(JusticeEvent)
+### Input Text ###
+Police arrested her in Abilene, Texas, Saturday where she had moved with a friend June 2.
+### Event Trigger ###
+arrested
+### Event Arguments ###
+For argument 'Person' extracted spans ['her']
+For argument 'Place' extracted spans ['Abilene']
+For argument 'Agent' extracted spans ['Police']
+
+Example 10
+#### Event Type ####
+StartPosition(PersonnelEvent)
+### Input Text ###
+Al-Douri taught international law at Baghdad University for over 30 years before becoming a diplomat in 1999, first at the United Nations in Geneva and since early 2001 at U.N. headquarters in New York.
+### Event Trigger ###
+becoming
+### Event Arguments ###
+For argument 'Person' extracted spans ['Al-Douri']
+For argument 'Place' extracted spans ['United Nations', 'headquarters']
+For argument 'Entity' extracted spans ['U.N']

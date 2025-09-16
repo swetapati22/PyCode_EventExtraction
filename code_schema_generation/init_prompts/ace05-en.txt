@@ -1,0 +1,236 @@
+@dataclass
+class Attack(ConflictEvent):
+    mention: str
+    instrument: List
+    target: List
+    victim: List
+    place: List
+    agent: List
+    attacker: List
+
+@dataclass
+class Meet(ContactEvent):
+    mention: str
+    place: List
+    entity: List
+
+@dataclass
+class Transport(MovementEvent):
+    mention: str
+    origin: List
+    victim: List
+    vehicle: List
+    place: List
+    agent: List
+    destination: List
+    artifact: List
+
+@dataclass
+class Demonstrate(ConflictEvent):
+    mention: str
+    place: List
+    entity: List
+
+@dataclass
+class Die(LifeEvent):
+    mention: str
+    person: List
+    instrument: List
+    victim: List
+    place: List
+    agent: List
+
+@dataclass
+class Injure(LifeEvent):
+    mention: str
+    instrument: List
+    victim: List
+    place: List
+    agent: List
+
+@dataclass
+class EndPosition(PersonnelEvent):
+    mention: str
+    place: List
+    person: List
+    entity: List
+
+@dataclass
+class StartPosition(PersonnelEvent):
+    mention: str
+    place: List
+    person: List
+    entity: List
+
+@dataclass
+class StartOrg(BusinessEvent):
+    mention: str
+    org: List
+    agent: List
+    place: List
+
+@dataclass
+class Elect(PersonnelEvent):
+    mention: str
+    place: List
+    person: List
+    entity: List
+
+@dataclass
+class TransferMoney(TransactionEvent):
+    mention: str
+    beneficiary: List
+    giver: List
+    recipient: List
+    place: List
+
+@dataclass
+class Convict(JusticeEvent):
+    mention: str
+    defendant: List
+    adjudicator: List
+    place: List
+
+@dataclass
+class Appeal(JusticeEvent):
+    mention: str
+    adjudicator: List
+    plaintiff: List
+    place: List
+
+@dataclass
+class TrialHearing(JusticeEvent):
+    mention: str
+    prosecutor: List
+    defendant: List
+    adjudicator: List
+    place: List
+
+@dataclass
+class Sentence(JusticeEvent):
+    mention: str
+    defendant: List
+    adjudicator: List
+    place: List
+
+@dataclass
+class PhoneWrite(ContactEvent):
+    mention: str
+    place: List
+    entity: List
+
+@dataclass
+class ArrestJail(JusticeEvent):
+    mention: str
+    agent: List
+    person: List
+    place: List
+
+@dataclass
+class Acquit(JusticeEvent):
+    mention: str
+    defendant: List
+    adjudicator: List
+
+@dataclass
+class ChargeIndict(JusticeEvent):
+    mention: str
+    prosecutor: List
+    defendant: List
+    adjudicator: List
+    place: List
+
+@dataclass
+class Nominate(PersonnelEvent):
+    mention: str
+    agent: List
+    person: List
+
+@dataclass
+class Fine(JusticeEvent):
+    mention: str
+    place: List
+    adjudicator: List
+    entity: List
+
+@dataclass
+class DeclareBankruptcy(BusinessEvent):
+    mention: str
+    org: List
+    place: List
+
+@dataclass
+class TransferOwnership(TransactionEvent):
+    mention: str
+    beneficiary: List
+    buyer: List
+    place: List
+    seller: List
+    artifact: List
+
+@dataclass
+class EndOrg(BusinessEvent):
+    mention: str
+    org: List
+    place: List
+
+@dataclass
+class Execute(JusticeEvent):
+    mention: str
+    agent: List
+    person: List
+    place: List
+
+@dataclass
+class ReleaseParole(JusticeEvent):
+    mention: str
+    place: List
+    person: List
+    entity: List
+
+@dataclass
+class MergeOrg(BusinessEvent):
+    mention: str
+    org: List
+
+@dataclass
+class Marry(LifeEvent):
+    mention: str
+    person: List
+    place: List
+
+@dataclass
+class Divorce(LifeEvent):
+    mention: str
+    person: List
+    place: List
+
+@dataclass
+class Sue(JusticeEvent):
+    mention: str
+    plaintiff: List
+    defendant: List
+    adjudicator: List
+    place: List
+
+@dataclass
+class Pardon(JusticeEvent):
+    mention: str
+    defendant: List
+    adjudicator: List
+    place: List
+
+@dataclass
+class BeBorn(LifeEvent):
+    mention: str
+    person: List
+    place: List
+
+@dataclass
+class Extradite(JusticeEvent):
+    mention: str
+    person: List
+    origin: List
+    agent: List
+    destination: List
+

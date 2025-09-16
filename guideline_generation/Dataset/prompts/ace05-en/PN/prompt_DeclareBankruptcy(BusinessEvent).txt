@@ -1,0 +1,183 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type DeclareBankruptcy which is a child event type of super class BusinessEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+DeclareBankruptcy which is a child event type of super class BusinessEvent
+Arguments:
+Argument 1 -> org
+Argument 2 -> place
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+worldcom once employed 80,000 people and went broke on the largest corporate bankruptcy in the united states.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Place' extracted spans ['united states']
+For argument 'Org' extracted spans ['worldcom']
+
+Example 2
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+Bankrupt energy giant Enron Corp is considering bringing legal action against its own bankers for giving bad financial advice that helped lead to its downfall, the Wall Street Journal reported Wednesday.
+### Event Trigger ###
+Bankrupt
+### Event Arguments ###
+For argument 'Org' extracted spans ['Enron Corp']
+
+Example 3
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+despite operating under bankruptcy laws, united posted the best on time performance.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Org' extracted spans ['united']
+
+Example 4
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+the flight attendants came in with a close vote rejecting these concessions so the ceo has extended the deadline today, if they don't ratify these agreements, amr will have to file for bankruptcy.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Org' extracted spans ['amr']
+
+Example 5
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+usairways is flying its way out of bankruptcy.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Org' extracted spans ['usairways']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+Convict(JusticeEvent)
+### Input Text ###
+In December 2001, a Manhattan jury convicted Sotheby's main shareholder and former chairman Alfred Taubman of entering into a price-fixing agreement with Christie's.
+### Event Trigger ###
+convicted
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['Alfred Taubman']
+For argument 'Place' extracted spans ['Manhattan']
+For argument 'Adjudicator' extracted spans ['jury']
+
+Example 7
+#### Event Type ####
+Injure(LifeEvent)
+### Input Text ###
+A suicide bomber detonated explosives at the entrance to a crowded mall in northern Israel on Monday, killing at least four shoppers and wounding 20 in the fifth such attack in two days.
+### Event Trigger ###
+wounding
+### Event Arguments ###
+For argument 'Instrument' extracted spans ['explosives']
+For argument 'Victim' extracted spans ['20']
+For argument 'Agent' extracted spans ['bomber']
+For argument 'Place' extracted spans ['mall']
+
+Example 8
+#### Event Type ####
+Attack(ConflictEvent)
+### Input Text ###
+there were small pockets of resistance in the area, two, three man groups who had ak-47s and possible rpgs and what not and our job was to just observe forward and make sure no one was waiting to ambush the avs or the tanks and i was on a metal roof and i stepped
+### Event Trigger ###
+ambush
+### Event Arguments ###
+For argument 'Attacker' extracted spans ['groups']
+For argument 'Place' extracted spans ['area']
+For argument 'Target' extracted spans ['avs', 'tanks']
+For argument 'Instrument' extracted spans ['ak-47s', 'rpgs', 'what not']
+
+Example 9
+#### Event Type ####
+Acquit(JusticeEvent)
+### Input Text ###
+The Pakistani supreme court last year aquitted Ayub Masih, who had denied uttering any word against Islam or the Prophet Mohammad.
+### Event Trigger ###
+aquitted
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['Ayub Masih']
+For argument 'Adjudicator' extracted spans ['court']
+
+Example 10
+#### Event Type ####
+ReleaseParole(JusticeEvent)
+### Input Text ###
+he called the case and i'm quoting now, a judge's worst nightmare, but he noted that maryland parole boards and the facility where michael serious was held, the institution made what the judge called the final decision on whether to release serious.
+### Event Trigger ###
+release
+### Event Arguments ###
+For argument 'Person' extracted spans ['serious']
+For argument 'Entity' extracted spans ['boards', 'facility']

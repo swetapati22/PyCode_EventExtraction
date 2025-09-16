@@ -1,0 +1,191 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type StartPosition which is a child event type of super class PersonnelEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+StartPosition which is a child event type of super class PersonnelEvent
+Arguments:
+Argument 1 -> time
+Argument 2 -> entity
+Argument 3 -> position
+Argument 4 -> place
+Argument 5 -> person
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+StartPosition(PersonnelEvent)
+### Input Text ###
+Al-Douri taught international law at Baghdad University for over 30 years before becoming a diplomat in 1999, first at the United Nations in Geneva and since early 2001 at U.N. headquarters in New York.
+### Event Trigger ###
+becoming
+### Event Arguments ###
+For argument 'Person' extracted spans ['Al-Douri']
+For argument 'Place' extracted spans ['United Nations', 'headquarters']
+For argument 'Entity' extracted spans ['U.N']
+
+Example 2
+#### Event Type ####
+StartPosition(PersonnelEvent)
+### Input Text ###
+-The complete return of Ba'athists, army officers, Republican Guards, Mukhabarat, intelligence and security personnel to their former positions.
+### Event Trigger ###
+return
+### Event Arguments ###
+For argument 'Person' extracted spans ['Ba'athists', 'officers', 'Republican Guards', 'Mukhabarat', 'personnel']
+
+Example 3
+#### Event Type ####
+StartPosition(PersonnelEvent)
+### Input Text ###
+In Paris, the French media group said parent company chairman Jean-Rene Fourtou will replace Diller as chairman and chief executive of US unit.
+### Event Trigger ###
+replace
+### Event Arguments ###
+For argument 'Person' extracted spans ['Jean-Rene Fourtou']
+For argument 'Place' extracted spans ['Paris']
+For argument 'Entity' extracted spans ['unit']
+
+Example 4
+#### Event Type ####
+StartPosition(PersonnelEvent)
+### Input Text ###
+Retired Lt. Gen. Jay Garner, who will head the U.S.-led interim administration in Iraq, opened the conference under a golden-colored tent in the shadows of the 4,000-year-old ziggurat at Ur, a terraced temple platform of the ancient Sumerians.
+### Event Trigger ###
+head
+### Event Arguments ###
+For argument 'Person' extracted spans ['Jay Garner']
+For argument 'Place' extracted spans ['Iraq']
+For argument 'Entity' extracted spans ['administration']
+
+Example 5
+#### Event Type ####
+StartPosition(PersonnelEvent)
+### Input Text ###
+He was a representative to the United Nations in Geneva from 1989 to 1998.
+### Event Trigger ###
+was
+### Event Arguments ###
+For argument 'Person' extracted spans ['He']
+For argument 'Place' extracted spans ['Geneva']
+For argument 'Entity' extracted spans ['United Nations']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+Meet(ContactEvent)
+### Input Text ###
+Afterwards Shalom was to fly on to London for talks with British Prime Minister Tony Blair and Foreign Secretary Jack Straw.
+### Event Trigger ###
+talks
+### Event Arguments ###
+For argument 'Place' extracted spans ['London']
+For argument 'Entity' extracted spans ['Shalom', 'Tony Blair', 'Jack Straw']
+
+Example 7
+#### Event Type ####
+Pardon(JusticeEvent)
+### Input Text ###
+But after spending 40 days in prison, Jordan's King Abdullah II pardoned the former legislator known for her harsh criticism of the state.
+### Event Trigger ###
+pardoned
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['legislator']
+For argument 'Place' extracted spans ['Jordan']
+For argument 'Adjudicator' extracted spans ['Abdullah II']
+
+Example 8
+#### Event Type ####
+EndPosition(PersonnelEvent)
+### Input Text ###
+Putin, who enjoyed a warm relationship with former Chinese president Jiang Zeming, has made efforts to nurture ties with Hu and was the first world leader to go to Beijing to meet him in December when he was president-in-waiting.
+### Event Trigger ###
+former
+### Event Arguments ###
+For argument 'Person' extracted spans ['president']
+For argument 'Place' extracted spans ['Chinese']
+For argument 'Entity' extracted spans ['Chinese']
+
+Example 9
+#### Event Type ####
+Fine(JusticeEvent)
+### Input Text ###
+Under terms of the agreement, to be submitted as early as Monday to a judge presiding over the case, MCI would agree to pay the largest fine imposed so far by the SEC on a company that is not a broker-dealer, the Journal said, citing sources close to the matter.
+### Event Trigger ###
+fine
+### Event Arguments ###
+For argument 'Entity' extracted spans ['MCI']
+For argument 'Adjudicator' extracted spans ['judge', 'SEC']
+
+Example 10
+#### Event Type ####
+Execute(JusticeEvent)
+### Input Text ###
+lawyers in texas are trying to keep their client from becoming the 300th person executed in the state since 1982, when texas resumed capital punishment.
+### Event Trigger ###
+executed
+### Event Arguments ###
+For argument 'Person' extracted spans ['person']
+For argument 'Place' extracted spans ['state']
+For argument 'Agent' extracted spans ['texas']

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "AFP_ENG_20030617.0846-EV1-2",
+    "text": "Hunter, 34, filed for divorce in Los Angeles Superior Court, citing irreconcilable differences with the 58-year-old rock star to whom she has been married for nearly 13 years.",
+    "doc_id": "AFP_ENG_20030617.0846",
+    "wnd_id": "AFP_ENG_20030617.0846-2",
+    "pycode_event_type": "Divorce(LifeEvent)",
+    "event_main_type": "Life",
+    "event_subtype": "Divorce",
+    "event_type": "Life:Divorce",
+    "trigger": {
+      "text": "divorce",
+      "start": 6,
+      "end": 7
+    },
+    "arguments": [
+      {
+        "entity_id": "AFP_ENG_20030617.0846-E24-47",
+        "role": "Person",
+        "text": "Hunter",
+        "start": 0,
+        "end": 1
+      },
+      {
+        "entity_id": "AFP_ENG_20030617.0846-E12-34",
+        "role": "Person",
+        "text": "star",
+        "start": 24,
+        "end": 25
+      },
+      {
+        "entity_id": "AFP_ENG_20030617.0846-E21-49",
+        "role": "Place",
+        "text": "Los Angeles",
+        "start": 8,
+        "end": 10
+      }
+    ]
+  }
+]

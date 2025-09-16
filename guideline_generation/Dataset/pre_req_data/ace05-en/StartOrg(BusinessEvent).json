@@ -1,0 +1,47 @@
+[
+  {
+    "id": "APW_ENG_20030415.0742-EV13-1",
+    "text": "A U.S.-sponsored forum that brought Iraqi opposition leaders together to shape the country's postwar government began Tuesday with a U.S. promise not to rule Iraq and concluded with an agreement to meet again in 10 days.",
+    "doc_id": "APW_ENG_20030415.0742",
+    "wnd_id": "APW_ENG_20030415.0742-1",
+    "pycode_event_type": "StartOrg(BusinessEvent)",
+    "event_main_type": "Business",
+    "event_subtype": "Start-Org",
+    "event_type": "Business:Start-Org",
+    "trigger": {
+      "text": "shape",
+      "start": 12,
+      "end": 13
+    },
+    "arguments": [
+      {
+        "entity_id": "APW_ENG_20030415.0742-E144-263",
+        "role": "Org",
+        "text": "government",
+        "start": 17,
+        "end": 18
+      },
+      {
+        "entity_id": "APW_ENG_20030415.0742-E9-225",
+        "role": "Agent",
+        "text": "U.S",
+        "start": 1,
+        "end": 2
+      },
+      {
+        "entity_id": "APW_ENG_20030415.0742-E143-261",
+        "role": "Agent",
+        "text": "leaders",
+        "start": 9,
+        "end": 10
+      },
+      {
+        "entity_id": "APW_ENG_20030415.0742-E15-265",
+        "role": "Place",
+        "text": "Iraq",
+        "start": 28,
+        "end": 29
+      }
+    ]
+  }
+]

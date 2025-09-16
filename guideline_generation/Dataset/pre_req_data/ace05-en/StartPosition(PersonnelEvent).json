@@ -1,0 +1,47 @@
+[
+  {
+    "id": "APW_ENG_20030410.0906-EV3-1",
+    "text": "Al-Douri taught international law at Baghdad University for over 30 years before becoming a diplomat in 1999, first at the United Nations in Geneva and since early 2001 at U.N. headquarters in New York.",
+    "doc_id": "APW_ENG_20030410.0906",
+    "wnd_id": "APW_ENG_20030410.0906-21",
+    "pycode_event_type": "StartPosition(PersonnelEvent)",
+    "event_main_type": "Personnel",
+    "event_subtype": "Start-Position",
+    "event_type": "Personnel:Start-Position",
+    "trigger": {
+      "text": "becoming",
+      "start": 14,
+      "end": 15
+    },
+    "arguments": [
+      {
+        "entity_id": "APW_ENG_20030410.0906-E1-11",
+        "role": "Person",
+        "text": "Al-Douri",
+        "start": 0,
+        "end": 3
+      },
+      {
+        "entity_id": "APW_ENG_20030410.0906-E26-85",
+        "role": "Place",
+        "text": "United Nations",
+        "start": 23,
+        "end": 25
+      },
+      {
+        "entity_id": "APW_ENG_20030410.0906-E60-155",
+        "role": "Place",
+        "text": "headquarters",
+        "start": 34,
+        "end": 35
+      },
+      {
+        "entity_id": "APW_ENG_20030410.0906-E4-89",
+        "role": "Entity",
+        "text": "U.N",
+        "start": 32,
+        "end": 33
+      }
+    ]
+  }
+]

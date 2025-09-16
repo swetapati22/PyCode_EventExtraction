@@ -1,0 +1,54 @@
+[
+  {
+    "id": "XIN_ENG_20030324.0191-EV1-1",
+    "text": "Five Iraqi civilians, including a woman, were killed Monday when their houses were hit by a missile fired by the US-led coalition warplanes, witnesses said.",
+    "doc_id": "XIN_ENG_20030324.0191",
+    "wnd_id": "XIN_ENG_20030324.0191-1",
+    "pycode_event_type": "Die(LifeEvent)",
+    "event_main_type": "Life",
+    "event_subtype": "Die",
+    "event_type": "Life:Die",
+    "trigger": {
+      "text": "killed",
+      "start": 9,
+      "end": 10
+    },
+    "arguments": [
+      {
+        "entity_id": "XIN_ENG_20030324.0191-E38-48",
+        "role": "Instrument",
+        "text": "missile",
+        "start": 18,
+        "end": 19
+      },
+      {
+        "entity_id": "XIN_ENG_20030324.0191-E33-43",
+        "role": "Victim",
+        "text": "civilians",
+        "start": 2,
+        "end": 3
+      },
+      {
+        "entity_id": "XIN_ENG_20030324.0191-E36-45",
+        "role": "Victim",
+        "text": "woman",
+        "start": 6,
+        "end": 7
+      },
+      {
+        "entity_id": "XIN_ENG_20030324.0191-E7-50",
+        "role": "Agent",
+        "text": "coalition",
+        "start": 25,
+        "end": 26
+      },
+      {
+        "entity_id": "XIN_ENG_20030324.0191-E37-46",
+        "role": "Place",
+        "text": "houses",
+        "start": 13,
+        "end": 14
+      }
+    ]
+  }
+]

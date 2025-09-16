@@ -1,0 +1,466 @@
+{
+  "Die(LifeEvent)": {
+    "examples": [
+      {
+        "id": "AFP_ENG_20030304.0250-EV1-1",
+        "text": "At least 19 people were killed and 114 people were wounded in Tuesday's southern Philippines airport blast, officials said, but reports said the death toll could climb to 30.",
+        "doc_id": "AFP_ENG_20030304.0250",
+        "wnd_id": "AFP_ENG_20030304.0250-1",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "killed",
+          "start": 5,
+          "end": 6
+        },
+        "arguments": [
+          {
+            "entity_id": "AFP_ENG_20030304.0250-E24-29",
+            "role": "Victim",
+            "text": "people",
+            "start": 3,
+            "end": 4
+          },
+          {
+            "entity_id": "AFP_ENG_20030304.0250-E26-32",
+            "role": "Place",
+            "text": "airport",
+            "start": 16,
+            "end": 17
+          }
+        ]
+      },
+      {
+        "id": "AFP_ENG_20030304.0250-EV4-1",
+        "text": "At least 19 people were killed and 114 people were wounded in Tuesday's southern Philippines airport blast, officials said, but reports said the death toll could climb to 30.",
+        "doc_id": "AFP_ENG_20030304.0250",
+        "wnd_id": "AFP_ENG_20030304.0250-1",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "death",
+          "start": 26,
+          "end": 27
+        },
+        "arguments": []
+      },
+      {
+        "id": "AFP_ENG_20030304.0250-EV7-1",
+        "text": "Radio station DXDC placed the death toll at 30, without giving a source for the figure, which officials could not immediately confirm.",
+        "doc_id": "AFP_ENG_20030304.0250",
+        "wnd_id": "AFP_ENG_20030304.0250-2",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "death",
+          "start": 5,
+          "end": 6
+        },
+        "arguments": []
+      },
+      {
+        "id": "AFP_ENG_20030304.0250-EV1-2",
+        "text": "The Davao Medical Center, a regional government hospital, recorded 19 deaths with 50 wounded.",
+        "doc_id": "AFP_ENG_20030304.0250",
+        "wnd_id": "AFP_ENG_20030304.0250-3",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "deaths",
+          "start": 12,
+          "end": 13
+        },
+        "arguments": []
+      },
+      {
+        "id": "AFP_ENG_20030323.0020-EV28-1",
+        "text": "Holding a framed picture of her son, serving with the Army's 3rd Infantry Division in Iraq, she said she didn't know whether he was dead or alive.",
+        "doc_id": "AFP_ENG_20030323.0020",
+        "wnd_id": "AFP_ENG_20030323.0020-35",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "dead",
+          "start": 28,
+          "end": 29
+        },
+        "arguments": [
+          {
+            "entity_id": "AFP_ENG_20030323.0020-E85-182",
+            "role": "Victim",
+            "text": "son",
+            "start": 6,
+            "end": 7
+          },
+          {
+            "entity_id": "AFP_ENG_20030323.0020-E10-126",
+            "role": "Place",
+            "text": "Iraq",
+            "start": 17,
+            "end": 18
+          }
+        ]
+      },
+      {
+        "id": "AFP_ENG_20030327.0022-EV14-1",
+        "text": "Indonesia will delay the execution of six convicts including an Indian on death row after five of them appealed to the Supreme Court for a second review, prosecutors said Thursday.",
+        "doc_id": "AFP_ENG_20030327.0022",
+        "wnd_id": "AFP_ENG_20030327.0022-1",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "death",
+          "start": 12,
+          "end": 13
+        },
+        "arguments": [
+          {
+            "entity_id": "AFP_ENG_20030327.0022-E15-1",
+            "role": "Place",
+            "text": "Indonesia",
+            "start": 0,
+            "end": 1
+          }
+        ]
+      },
+      {
+        "id": "AFP_ENG_20030327.0022-EV5-1",
+        "text": "\"We are talking about someone's life or death so we have to be very careful,\" Azhar said.",
+        "doc_id": "AFP_ENG_20030327.0022",
+        "wnd_id": "AFP_ENG_20030327.0022-7",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "death",
+          "start": 9,
+          "end": 10
+        },
+        "arguments": [
+          {
+            "entity_id": "AFP_ENG_20030327.0022-E6-12",
+            "role": "Victim",
+            "text": "someone",
+            "start": 5,
+            "end": 6
+          }
+        ]
+      },
+      {
+        "id": "AFP_ENG_20030616.0715-EV5-1",
+        "text": "She is being held on 50,000 dollars bail on a charge of first-degree reckless homicide and hiding a corpse in the death of the infant born in January.",
+        "doc_id": "AFP_ENG_20030616.0715",
+        "wnd_id": "AFP_ENG_20030616.0715-4",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "homicide",
+          "start": 16,
+          "end": 17
+        },
+        "arguments": [
+          {
+            "entity_id": "AFP_ENG_20030616.0715-E29-18",
+            "role": "Agent",
+            "text": "She",
+            "start": 0,
+            "end": 1
+          }
+        ]
+      },
+      {
+        "id": "AFP_ENG_20030616.0715-EV6-1",
+        "text": "She is being held on 50,000 dollars bail on a charge of first-degree reckless homicide and hiding a corpse in the death of the infant born in January.",
+        "doc_id": "AFP_ENG_20030616.0715",
+        "wnd_id": "AFP_ENG_20030616.0715-4",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "death",
+          "start": 23,
+          "end": 24
+        },
+        "arguments": [
+          {
+            "entity_id": "AFP_ENG_20030616.0715-E6-20",
+            "role": "Victim",
+            "text": "infant",
+            "start": 26,
+            "end": 27
+          }
+        ]
+      },
+      {
+        "id": "AFP_ENG_20030616.0715-EV6-3",
+        "text": "Scott told police she did not tend to the baby, and it died after 30 minutes.",
+        "doc_id": "AFP_ENG_20030616.0715",
+        "wnd_id": "AFP_ENG_20030616.0715-5",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "died",
+          "start": 13,
+          "end": 14
+        },
+        "arguments": [
+          {
+            "entity_id": "AFP_ENG_20030616.0715-E6-25",
+            "role": "Victim",
+            "text": "it",
+            "start": 12,
+            "end": 13
+          }
+        ]
+      },
+      {
+        "id": "AFP_ENG_20030616.0715-EV6-2",
+        "text": "She said the baby had to die, according to the criminal complaint.",
+        "doc_id": "AFP_ENG_20030616.0715",
+        "wnd_id": "AFP_ENG_20030616.0715-6",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "die",
+          "start": 6,
+          "end": 7
+        },
+        "arguments": [
+          {
+            "entity_id": "AFP_ENG_20030616.0715-E6-27",
+            "role": "Victim",
+            "text": "baby",
+            "start": 3,
+            "end": 4
+          }
+        ]
+      },
+      {
+        "id": "AGGRESSIVEVOICEDAILY_20041101.1806-EV4-1",
+        "text": "In the past two years, there have been cases of schoolchildren and a baby, killed or injured by guns.",
+        "doc_id": "AGGRESSIVEVOICEDAILY_20041101.1806",
+        "wnd_id": "AGGRESSIVEVOICEDAILY_20041101.1806-7",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "killed",
+          "start": 16,
+          "end": 17
+        },
+        "arguments": [
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041101.1806-E5-33",
+            "role": "Instrument",
+            "text": "guns",
+            "start": 20,
+            "end": 21
+          },
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041101.1806-E24-31",
+            "role": "Victim",
+            "text": "schoolchildren",
+            "start": 11,
+            "end": 12
+          },
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041101.1806-E25-32",
+            "role": "Victim",
+            "text": "baby",
+            "start": 14,
+            "end": 15
+          }
+        ]
+      },
+      {
+        "id": "AGGRESSIVEVOICEDAILY_20041116.1347-EV1-1",
+        "text": "From Reuters : U.S. Marines rallied round a comrade under investigation for killing a wounded Iraqi during the offensive in Falluja, saying he was probably under combat stress in unpredictable, hair-trigger circumstances.",
+        "doc_id": "AGGRESSIVEVOICEDAILY_20041116.1347",
+        "wnd_id": "AGGRESSIVEVOICEDAILY_20041116.1347-2",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "killing",
+          "start": 13,
+          "end": 14
+        },
+        "arguments": [
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041116.1347-E33-59",
+            "role": "Victim",
+            "text": "Iraqi",
+            "start": 16,
+            "end": 17
+          },
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041116.1347-E32-58",
+            "role": "Agent",
+            "text": "comrade",
+            "start": 9,
+            "end": 10
+          },
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041116.1347-E34-60",
+            "role": "Place",
+            "text": "Falluja",
+            "start": 21,
+            "end": 22
+          }
+        ]
+      },
+      {
+        "id": "AGGRESSIVEVOICEDAILY_20041116.1347-EV4-1",
+        "text": "\"I would have shot the insurgent too.",
+        "doc_id": "AGGRESSIVEVOICEDAILY_20041116.1347",
+        "wnd_id": "AGGRESSIVEVOICEDAILY_20041116.1347-7",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "shot",
+          "start": 4,
+          "end": 5
+        },
+        "arguments": [
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041116.1347-E33-57",
+            "role": "Victim",
+            "text": "insurgent",
+            "start": 6,
+            "end": 7
+          }
+        ]
+      },
+      {
+        "id": "AGGRESSIVEVOICEDAILY_20041116.1347-EV5-1",
+        "text": "Of course the anti-American world press is jumping all over this story, casually omitting the fact that just a day earlier the marine in question lost a fellow soldier who was attending to a dead insurgent that was booby-trapped with explosives.",
+        "doc_id": "AGGRESSIVEVOICEDAILY_20041116.1347",
+        "wnd_id": "AGGRESSIVEVOICEDAILY_20041116.1347-12",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "lost",
+          "start": 27,
+          "end": 28
+        },
+        "arguments": [
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041116.1347-E13-19",
+            "role": "Instrument",
+            "text": "explosives",
+            "start": 44,
+            "end": 45
+          },
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041116.1347-E11-14",
+            "role": "Victim",
+            "text": "soldier",
+            "start": 30,
+            "end": 31
+          },
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041116.1347-E12-17",
+            "role": "Agent",
+            "text": "insurgent",
+            "start": 37,
+            "end": 38
+          }
+        ]
+      },
+      {
+        "id": "AGGRESSIVEVOICEDAILY_20041116.1347-EV7-1",
+        "text": "Of course the anti-American world press is jumping all over this story, casually omitting the fact that just a day earlier the marine in question lost a fellow soldier who was attending to a dead insurgent that was booby-trapped with explosives.",
+        "doc_id": "AGGRESSIVEVOICEDAILY_20041116.1347",
+        "wnd_id": "AGGRESSIVEVOICEDAILY_20041116.1347-12",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "dead",
+          "start": 36,
+          "end": 37
+        },
+        "arguments": [
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041116.1347-E12-17",
+            "role": "Victim",
+            "text": "insurgent",
+            "start": 37,
+            "end": 38
+          }
+        ]
+      },
+      {
+        "id": "AGGRESSIVEVOICEDAILY_20041116.1347-EV9-1",
+        "text": "For that I believe the Marines should handle dead and wounded insurgents by any means necessary to ensure their own safety and prevent a possible ambush.",
+        "doc_id": "AGGRESSIVEVOICEDAILY_20041116.1347",
+        "wnd_id": "AGGRESSIVEVOICEDAILY_20041116.1347-14",
+        "pycode_event_type": "Die(LifeEvent)",
+        "event_main_type": "Life",
+        "event_subtype": "Die",
+        "event_type": "Life:Die",
+        "trigger": {
+          "text": "dead",
+          "start": 8,
+          "end": 9
+        },
+        "arguments": [
+          {
+            "entity_id": "AGGRESSIVEVOICEDAILY_20041116.1347-E7-25",
+            "role": "Victim",
+            "text": "insurgents",
+            "start": 11,
+            "end": 12
+          }
+        ]
+      },
+      {
+        "id": "rec.parks.theme_20050217.2019-EV2-1",
+        "text": "There was talk of a (re)merger but the regulations governing non-profits prevented that.",
+        "doc_id": "rec.parks.theme_20050217.2019",
+        "wnd_id": "rec.parks.theme_20050217.2019-36",
+        "pycode_event_type": "MergeOrg(BusinessEvent)",
+        "event_main_type": "Business",
+        "event_subtype": "Merge-Org",
+        "event_type": "Business:Merge-Org",
+        "trigger": {
+          "text": "re)merger",
+          "start": 6,
+          "end": 8
+        },
+        "arguments": []
+      }
+    ],
+    "parent_name": "BusinessEvent",
+    "arg_list": [
+      "Org"
+    ]
+  }
+}

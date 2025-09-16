@@ -1,0 +1,189 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type ChargeIndict which is a child event type of super class JusticeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+ChargeIndict which is a child event type of super class JusticeEvent
+Arguments:
+Argument 1 -> adjudicator
+Argument 2 -> prosecutor
+Argument 3 -> defendant
+Argument 4 -> place
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+The lawyer of former Zambian president Frederick Chiluba was reprimanded by a Lusaka magistrate when his client failed to appear in court on theft charges Friday.
+### Event Trigger ###
+charges
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['client']
+For argument 'Prosecutor' extracted spans ['magistrate']
+For argument 'Place' extracted spans ['court']
+
+Example 2
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+leung's lawyers wasted little time responding to the grand jury indictment.
+### Event Trigger ###
+indictment
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['jury']
+For argument 'Defendant' extracted spans ['leung', 'lawyers']
+
+Example 3
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+moving on now, in upstate new york stock exchange criminal charges have been filed in last month's fraternity hazing death at platsberg state university of new york.
+### Event Trigger ###
+charges
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['fraternity', 'platsberg state university']
+For argument 'Place' extracted spans ['new york', 'new york']
+
+Example 4
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+The Belgrade district court said that Markovic will be tried along with 10 other Milosevic-era officials who face similar charges of ``inappropriate use of state property'' that carry a sentence of up to five years in jail.
+### Event Trigger ###
+charges
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['Markovic', 'officials']
+For argument 'Place' extracted spans ['Belgrade']
+
+Example 5
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+after pleading not guilty to a laundry list of charges brought by the justice department and the sec, insider trading, obstruction of justice, conspiracy to hide what they say is an illegal stock sale, we're talking about 4,000 shares of stock that netted her about $225,000.
+### Event Trigger ###
+charges
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['her']
+For argument 'Prosecutor' extracted spans ['justice department', 'sec']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+Demonstrate(ConflictEvent)
+### Input Text ###
+Protesters also gathered in their thousands in Halifax, Calgary, Edmonton and Vancouver.
+### Event Trigger ###
+gathered
+### Event Arguments ###
+For argument 'Place' extracted spans ['Halifax', 'Calgary', 'Edmonton', 'Vancouver']
+For argument 'Entity' extracted spans ['Protesters']
+
+Example 7
+#### Event Type ####
+Transport(MovementEvent)
+### Input Text ###
+In last year's trial, the paper was convicted of defaming the government for publishing that trains running to and from southern Sudan were used to transport abducted women and children.
+### Event Trigger ###
+transport
+### Event Arguments ###
+For argument 'Vehicle' extracted spans ['trains']
+For argument 'Artifact' extracted spans ['women', 'children']
+For argument 'Destination' extracted spans ['Sudan']
+For argument 'Origin' extracted spans ['Sudan']
+
+Example 8
+#### Event Type ####
+Extradite(JusticeEvent)
+### Input Text ###
+The waiver of extradition that she signed simply means that if she skips out and goes to another state, she can't contest the right of the original court to have her hauled back to its jurisdiction, and that the court won't have to initiate the time-consuming process of extraditing her.
+### Event Trigger ###
+extradition
+### Event Arguments ###
+For argument 'Person' extracted spans ['she']
+For argument 'Origin' extracted spans ['state']
+For argument 'Destination' extracted spans ['jurisdiction']
+For argument 'Agent' extracted spans ['court']
+
+Example 9
+#### Event Type ####
+ReleaseParole(JusticeEvent)
+### Input Text ###
+he called the case and i'm quoting now, a judge's worst nightmare, but he noted that maryland parole boards and the facility where michael serious was held, the institution made what the judge called the final decision on whether to release serious.
+### Event Trigger ###
+release
+### Event Arguments ###
+For argument 'Person' extracted spans ['serious']
+For argument 'Entity' extracted spans ['boards', 'facility']
+
+Example 10
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+worldcom once employed 80,000 people and went broke on the largest corporate bankruptcy in the united states.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Place' extracted spans ['united states']
+For argument 'Org' extracted spans ['worldcom']

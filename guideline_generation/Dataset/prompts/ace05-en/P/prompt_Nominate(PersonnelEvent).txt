@@ -1,0 +1,125 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Nominate which is a child event type of super class PersonnelEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Nominate which is a child event type of super class PersonnelEvent
+Arguments:
+Argument 1 -> place
+Argument 2 -> person
+Argument 3 -> agent
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+and the pope will reportedly name a new head of the troubled boston archdiocese this week.
+### Event Trigger ###
+name
+### Event Arguments ###
+For argument 'Person' extracted spans ['head']
+For argument 'Agent' extracted spans ['pope']
+
+Example 2
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+I'd love to call it a classic raid -- he's making an offer for the company, nominating his own board, claiming management can accept one or the other or both, and hinting that if they paid him enough, he'd probably go away.
+### Event Trigger ###
+nominating
+### Event Arguments ###
+For argument 'Person' extracted spans ['board']
+For argument 'Agent' extracted spans ['he']
+
+Example 3
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+In order to improve the epidemic control, Secretary for Social Affairs and Culture Chui Sai On, who has been named director of the SARS task force by the government, has designated representatives from the Health Services and the Center for Disease Prevention and Control to visit neighboring Guangdong Province on Thursday, to learn from Guangdong's experience and know-how in combating SARS, which have been acknowledged by WHO.
+### Event Trigger ###
+named
+### Event Arguments ###
+For argument 'Person' extracted spans ['Chui Sai On']
+For argument 'Agent' extracted spans ['government']
+
+Example 4
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+So any thoughts on who you uh you would name?
+### Event Trigger ###
+name
+### Event Arguments ###
+For argument 'Person' extracted spans ['who']
+For argument 'Agent' extracted spans ['you']
+
+Example 5
+#### Event Type ####
+Nominate(PersonnelEvent)
+### Input Text ###
+You know who I would name?
+### Event Trigger ###
+name
+### Event Arguments ###
+For argument 'Person' extracted spans ['who']
+For argument 'Agent' extracted spans ['I']

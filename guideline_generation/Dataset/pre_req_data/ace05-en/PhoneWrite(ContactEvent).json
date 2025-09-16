@@ -1,0 +1,40 @@
+[
+  {
+    "id": "APW_ENG_20030325.0786-EV8-1",
+    "text": "Welch specifically is seeking performance evaluations, correspondence between his estranged wife and partners while she worked at the law firm's office in London, and documents related to her prospects of becoming a partner.",
+    "doc_id": "APW_ENG_20030325.0786",
+    "wnd_id": "APW_ENG_20030325.0786-6",
+    "pycode_event_type": "PhoneWrite(ContactEvent)",
+    "event_main_type": "Contact",
+    "event_subtype": "Phone-Write",
+    "event_type": "Contact:Phone-Write",
+    "trigger": {
+      "text": "correspondence",
+      "start": 7,
+      "end": 8
+    },
+    "arguments": [
+      {
+        "entity_id": "APW_ENG_20030325.0786-E9-24",
+        "role": "Place",
+        "text": "office",
+        "start": 22,
+        "end": 23
+      },
+      {
+        "entity_id": "APW_ENG_20030325.0786-E28-21",
+        "role": "Entity",
+        "text": "wife",
+        "start": 11,
+        "end": 12
+      },
+      {
+        "entity_id": "APW_ENG_20030325.0786-E8-22",
+        "role": "Entity",
+        "text": "partners",
+        "start": 13,
+        "end": 14
+      }
+    ]
+  }
+]

@@ -1,0 +1,131 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type TrialHearing which is a child event type of super class JusticeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+TrialHearing which is a child event type of super class JusticeEvent
+Arguments:
+Argument 1 -> adjudicator
+Argument 2 -> prosecutor
+Argument 3 -> defendant
+Argument 4 -> place
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+TrialHearing(JusticeEvent)
+### Input Text ###
+an oklahoma city judge has ruled prosecutors presented enough evidence at a preliminary hearing to try nichols on murder charges for the other 160 victims of the attack.
+### Event Trigger ###
+hearing
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['judge']
+For argument 'Defendant' extracted spans ['nichols']
+For argument 'Prosecutor' extracted spans ['prosecutors']
+For argument 'Place' extracted spans ['oklahoma city']
+
+Example 2
+#### Event Type ####
+TrialHearing(JusticeEvent)
+### Input Text ###
+The Belgrade district court said that Markovic will be tried along with 10 other Milosevic-era officials who face similar charges of ``inappropriate use of state property'' that carry a sentence of up to five years in jail.
+### Event Trigger ###
+tried
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['court']
+For argument 'Defendant' extracted spans ['Markovic', 'officials']
+For argument 'Place' extracted spans ['Belgrade']
+
+Example 3
+#### Event Type ####
+TrialHearing(JusticeEvent)
+### Input Text ###
+as we told you at the top of this newscast, an oklahoma judge has ruled that terry nichols will indeed stand trial in that state court on 160 counts of first-degree murder.
+### Event Trigger ###
+trial
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['judge']
+For argument 'Defendant' extracted spans ['terry nichols']
+For argument 'Place' extracted spans ['state']
+
+Example 4
+#### Event Type ####
+TrialHearing(JusticeEvent)
+### Input Text ###
+All the FL prosecutors have to do is ask, and the AZ jailers will pack her up in a van or a plane and ship her back to FL for trial on the FTA charge and probably to commence her serving time under the suspended sentence that went along with her original probation.
+### Event Trigger ###
+trial
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['her']
+For argument 'Prosecutor' extracted spans ['prosecutors']
+For argument 'Place' extracted spans ['FL']
+
+Example 5
+#### Event Type ####
+TrialHearing(JusticeEvent)
+### Input Text ###
+Slobodan Milosevic's wife will go on trial next week on charges of mismanaging state property during the former president's rule, a court said Thursday.
+### Event Trigger ###
+trial
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['court']
+For argument 'Defendant' extracted spans ['wife']

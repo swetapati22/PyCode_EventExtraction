@@ -1,0 +1,131 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Injure which is a child event type of super class LifeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Injure which is a child event type of super class LifeEvent
+Arguments:
+Argument 1 -> victim
+Argument 2 -> time
+Argument 3 -> instrument
+Argument 4 -> place
+Argument 5 -> agent
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Injure(LifeEvent)
+### Input Text ###
+A suicide bomber detonated explosives at the entrance to a crowded mall in northern Israel on Monday, killing at least four shoppers and wounding 20 in the fifth such attack in two days.
+### Event Trigger ###
+wounding
+### Event Arguments ###
+For argument 'Instrument' extracted spans ['explosives']
+For argument 'Victim' extracted spans ['20']
+For argument 'Agent' extracted spans ['bomber']
+For argument 'Place' extracted spans ['mall']
+
+Example 2
+#### Event Type ####
+Injure(LifeEvent)
+### Input Text ###
+The bombings killed 34 people  _  including nine attackers, eight Americans and two Britons  _  and wounded nearly 200 others.
+### Event Trigger ###
+killed
+### Event Arguments ###
+For argument 'Victim' extracted spans ['people', 'attackers', 'Americans', 'Britons']
+For argument 'Agent' extracted spans ['attackers']
+
+Example 3
+#### Event Type ####
+Injure(LifeEvent)
+### Input Text ###
+Five Palestinian children, a Palestinian woman and a police officer, were injured Tuesday after accidentally detonating explosives in the West Bank city of Hebron, Palestinian security officials said.
+### Event Trigger ###
+injured
+### Event Arguments ###
+For argument 'Instrument' extracted spans ['explosives']
+For argument 'Victim' extracted spans ['children', 'woman', 'officer']
+For argument 'Place' extracted spans ['city']
+
+Example 4
+#### Event Type ####
+Injure(LifeEvent)
+### Input Text ###
+He said more than 200 Iraqis had been injured, including women, children and other civilians who were being treated at five hospitals in Baghdad.
+### Event Trigger ###
+injured
+### Event Arguments ###
+For argument 'Victim' extracted spans ['women', 'children', 'civilians', 'Iraqis']
+
+Example 5
+#### Event Type ####
+Injure(LifeEvent)
+### Input Text ###
+Earlier Monday, a 19-year-old Palestinian riding a bicycle detonated a 30-kilo (66-pound) bomb near a military jeep in the Gaza Strip, injuring three soldiers.
+### Event Trigger ###
+injuring
+### Event Arguments ###
+For argument 'Instrument' extracted spans ['bomb']
+For argument 'Victim' extracted spans ['soldiers']
+For argument 'Agent' extracted spans ['Palestinian']
+For argument 'Place' extracted spans ['Gaza Strip']

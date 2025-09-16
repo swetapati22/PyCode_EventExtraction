@@ -1,0 +1,33 @@
+[
+  {
+    "id": "CNN_ENG_20030421_120508.13-EV1-1",
+    "text": "knew saddam hussein's rej geemg is no more, the focus in iraq is turning from military action to rebuilding which means the coalition's role in the country will have to change.",
+    "doc_id": "CNN_ENG_20030421_120508.13",
+    "wnd_id": "CNN_ENG_20030421_120508.13-0",
+    "pycode_event_type": "EndOrg(BusinessEvent)",
+    "event_main_type": "Business",
+    "event_subtype": "End-Org",
+    "event_type": "Business:End-Org",
+    "trigger": {
+      "text": "is no more",
+      "start": 6,
+      "end": 9
+    },
+    "arguments": [
+      {
+        "entity_id": "CNN_ENG_20030421_120508.13-E3-3",
+        "role": "Place",
+        "text": "iraq",
+        "start": 13,
+        "end": 14
+      },
+      {
+        "entity_id": "CNN_ENG_20030421_120508.13-E1-1",
+        "role": "Org",
+        "text": "rej geemg",
+        "start": 4,
+        "end": 6
+      }
+    ]
+  }
+]

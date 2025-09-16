@@ -1,0 +1,64 @@
+[
+  {
+    "id": "BACONSREBELLION_20050205.1919-EV1-1",
+    "text": "In the latest edition, staff writer Jeremy M. Lazarus reports that the Legislative Black Caucus celebrated killing a bill that would have merged the Department of Minority Business Enterprise (DMBE) with the Department of Business Assistance (DBA).",
+    "doc_id": "BACONSREBELLION_20050205.1919",
+    "wnd_id": "BACONSREBELLION_20050205.1919-4",
+    "pycode_event_type": "MergeOrg(BusinessEvent)",
+    "event_main_type": "Business",
+    "event_subtype": "Merge-Org",
+    "event_type": "Business:Merge-Org",
+    "trigger": {
+      "text": "merged",
+      "start": 23,
+      "end": 24
+    },
+    "arguments": [
+      {
+        "entity_id": "BACONSREBELLION_20050205.1919-E59-97",
+        "role": "Org",
+        "text": "Department of Minority Business Enterprise",
+        "start": 25,
+        "end": 30
+      },
+      {
+        "entity_id": "BACONSREBELLION_20050205.1919-E60-98",
+        "role": "Org",
+        "text": "Department of Business Assistance",
+        "start": 35,
+        "end": 39
+      }
+    ]
+  },
+  {
+    "id": "MARKETVIEW_20041209.1401-EV2-1",
+    "text": "Now, I know there have been succesful companies that dealt with crooks (Warner Communications, which started as a merger between business in the three most mob-influenced industries around, comes to mind), but it's a gamble and not a business strategy.",
+    "doc_id": "MARKETVIEW_20041209.1401",
+    "wnd_id": "MARKETVIEW_20041209.1401-3",
+    "pycode_event_type": "MergeOrg(BusinessEvent)",
+    "event_main_type": "Business",
+    "event_subtype": "Merge-Org",
+    "event_type": "Business:Merge-Org",
+    "trigger": {
+      "text": "merger",
+      "start": 21,
+      "end": 22
+    },
+    "arguments": [
+      {
+        "entity_id": "MARKETVIEW_20041209.1401-E10-49",
+        "role": "Org",
+        "text": "Warner Communications",
+        "start": 14,
+        "end": 16
+      },
+      {
+        "entity_id": "MARKETVIEW_20041209.1401-E14-1",
+        "role": "Org",
+        "text": "industries",
+        "start": 31,
+        "end": 32
+      }
+    ]
+  }
+]

@@ -1,0 +1,132 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Appeal which is a child event type of super class JusticeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Appeal which is a child event type of super class JusticeEvent
+Arguments:
+Argument 1 -> adjudicator
+Argument 2 -> plaintiff
+Argument 3 -> prosecutor
+Argument 4 -> defendant
+Argument 5 -> place
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Appeal(JusticeEvent)
+### Input Text ###
+Indonesia will delay the execution of six convicts including an Indian on death row after five of them appealed to the Supreme Court for a second review, prosecutors said Thursday.
+### Event Trigger ###
+appealed
+### Event Arguments ###
+For argument 'Place' extracted spans ['Indonesia']
+For argument 'Adjudicator' extracted spans ['Supreme Court']
+For argument 'Plaintiff' extracted spans ['five']
+
+Example 2
+#### Event Type ####
+Appeal(JusticeEvent)
+### Input Text ###
+Chiluba's lawyer, Chifumu Banda, told the court he had advised Chiluba not to appear in court Friday, following an agreement with the prosecution that the case be postponed for a month while the appeal is considered.
+### Event Trigger ###
+appeal
+### Event Arguments ###
+For argument 'Place' extracted spans ['court']
+For argument 'Adjudicator' extracted spans ['court']
+For argument 'Plaintiff' extracted spans ['Chiluba']
+
+Example 3
+#### Event Type ####
+Appeal(JusticeEvent)
+### Input Text ###
+Malaysia's second highest court on Friday rejected an appeal by jailed former Deputy Prime Minister Anwar Ibrahim against his conviction and nine-year prison sentence for sodomy.
+### Event Trigger ###
+appeal
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['court']
+For argument 'Place' extracted spans ['Malaysia']
+For argument 'Plaintiff' extracted spans ['Anwar Ibrahim']
+
+Example 4
+#### Event Type ####
+Appeal(JusticeEvent)
+### Input Text ###
+Anwar is expected to appeal again with the Federal Court, Malaysia's highest court.
+### Event Trigger ###
+appeal
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['Federal Court']
+For argument 'Place' extracted spans ['Malaysia']
+For argument 'Plaintiff' extracted spans ['Anwar']
+
+Example 5
+#### Event Type ####
+Appeal(JusticeEvent)
+### Input Text ###
+the stay was granted to give the school districts involved in the initial cases 90 days to appeal to the u.s. supreme court here in washington.
+### Event Trigger ###
+appeal
+### Event Arguments ###
+For argument 'Place' extracted spans ['washington']
+For argument 'Adjudicator' extracted spans ['u.s. supreme court']
+For argument 'Plaintiff' extracted spans ['districts']

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "APW_ENG_20030519.0367-EV11-1",
+    "text": "A suicide bomber detonated explosives at the entrance to a crowded mall in northern Israel on Monday, killing at least four shoppers and wounding 20 in the fifth such attack in two days.",
+    "doc_id": "APW_ENG_20030519.0367",
+    "wnd_id": "APW_ENG_20030519.0367-1",
+    "pycode_event_type": "Injure(LifeEvent)",
+    "event_main_type": "Life",
+    "event_subtype": "Injure",
+    "event_type": "Life:Injure",
+    "trigger": {
+      "text": "wounding",
+      "start": 24,
+      "end": 25
+    },
+    "arguments": [
+      {
+        "entity_id": "APW_ENG_20030519.0367-E139-219",
+        "role": "Instrument",
+        "text": "explosives",
+        "start": 4,
+        "end": 5
+      },
+      {
+        "entity_id": "APW_ENG_20030519.0367-E150-240",
+        "role": "Victim",
+        "text": "20",
+        "start": 25,
+        "end": 26
+      },
+      {
+        "entity_id": "APW_ENG_20030519.0367-E114-155",
+        "role": "Agent",
+        "text": "bomber",
+        "start": 2,
+        "end": 3
+      },
+      {
+        "entity_id": "APW_ENG_20030519.0367-E142-222",
+        "role": "Place",
+        "text": "mall",
+        "start": 11,
+        "end": 12
+      }
+    ]
+  }
+]

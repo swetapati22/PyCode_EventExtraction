@@ -1,0 +1,190 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Sue which is a child event type of super class JusticeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Sue which is a child event type of super class JusticeEvent
+Arguments:
+Argument 1 -> adjudicator
+Argument 2 -> plaintiff
+Argument 3 -> defendant
+Argument 4 -> place
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Sue(JusticeEvent)
+### Input Text ###
+Larry Klayman, chairman of Judicial Watch, which represent 14 survivors and victims' relatives who have filed a $1.5 billion federal lawsuit against Iraq in Washington, said his organization had served a subpoena on Al-Douri twice, on March 26 and March 28, but said he has not responded.
+### Event Trigger ###
+lawsuit
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['Iraq']
+For argument 'Place' extracted spans ['Washington']
+For argument 'Plaintiff' extracted spans ['relatives', 'survivors']
+
+Example 2
+#### Event Type ####
+Sue(JusticeEvent)
+### Input Text ###
+Buyers and sellers also would have to agree not to pursue further cases in foreign courts.
+### Event Trigger ###
+pursue
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['courts']
+For argument 'Plaintiff' extracted spans ['Buyers', 'sellers']
+
+Example 3
+#### Event Type ####
+Sue(JusticeEvent)
+### Input Text ###
+as bob pointed out, the next battle ground is a bill to block lawsuits by victims of gun violence or families against gunmakers and dealers.
+### Event Trigger ###
+lawsuits
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['gunmakers', 'dealers']
+For argument 'Plaintiff' extracted spans ['victims', 'families']
+
+Example 4
+#### Event Type ####
+Sue(JusticeEvent)
+### Input Text ###
+jpmorgan, citigroup, and other advisers have already been sued by shareholders and they also face regulatory investigations.
+### Event Trigger ###
+sued
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['jpmorgan', 'citigroup', 'advisers']
+For argument 'Plaintiff' extracted spans ['shareholders']
+
+Example 5
+#### Event Type ####
+Sue(JusticeEvent)
+### Input Text ###
+So the lawyers sued Gateway, and the settlement approved by the judge consisted of megabucks for the lawyers and coupons to owners of Gateway 486 computers.
+### Event Trigger ###
+sued
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['judge']
+For argument 'Defendant' extracted spans ['Gateway']
+For argument 'Plaintiff' extracted spans ['lawyers']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+Extradite(JusticeEvent)
+### Input Text ###
+The waiver of extradition that she signed simply means that if she skips out and goes to another state, she can't contest the right of the original court to have her hauled back to its jurisdiction, and that the court won't have to initiate the time-consuming process of extraditing her.
+### Event Trigger ###
+extradition
+### Event Arguments ###
+For argument 'Person' extracted spans ['she']
+For argument 'Origin' extracted spans ['state']
+For argument 'Destination' extracted spans ['jurisdiction']
+For argument 'Agent' extracted spans ['court']
+
+Example 7
+#### Event Type ####
+ReleaseParole(JusticeEvent)
+### Input Text ###
+he called the case and i'm quoting now, a judge's worst nightmare, but he noted that maryland parole boards and the facility where michael serious was held, the institution made what the judge called the final decision on whether to release serious.
+### Event Trigger ###
+release
+### Event Arguments ###
+For argument 'Person' extracted spans ['serious']
+For argument 'Entity' extracted spans ['boards', 'facility']
+
+Example 8
+#### Event Type ####
+ChargeIndict(JusticeEvent)
+### Input Text ###
+The lawyer of former Zambian president Frederick Chiluba was reprimanded by a Lusaka magistrate when his client failed to appear in court on theft charges Friday.
+### Event Trigger ###
+charges
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['client']
+For argument 'Prosecutor' extracted spans ['magistrate']
+For argument 'Place' extracted spans ['court']
+
+Example 9
+#### Event Type ####
+Execute(JusticeEvent)
+### Input Text ###
+lawyers in texas are trying to keep their client from becoming the 300th person executed in the state since 1982, when texas resumed capital punishment.
+### Event Trigger ###
+executed
+### Event Arguments ###
+For argument 'Person' extracted spans ['person']
+For argument 'Place' extracted spans ['state']
+For argument 'Agent' extracted spans ['texas']
+
+Example 10
+#### Event Type ####
+Fine(JusticeEvent)
+### Input Text ###
+Under terms of the agreement, to be submitted as early as Monday to a judge presiding over the case, MCI would agree to pay the largest fine imposed so far by the SEC on a company that is not a broker-dealer, the Journal said, citing sources close to the matter.
+### Event Trigger ###
+fine
+### Event Arguments ###
+For argument 'Entity' extracted spans ['MCI']
+For argument 'Adjudicator' extracted spans ['judge', 'SEC']

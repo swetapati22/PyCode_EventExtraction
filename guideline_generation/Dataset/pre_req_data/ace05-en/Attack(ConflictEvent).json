@@ -1,0 +1,68 @@
+[
+  {
+    "id": "CNN_ENG_20030507_160538.15-EV7-1",
+    "text": "there were small pockets of resistance in the area, two, three man groups who had ak-47s and possible rpgs and what not and our job was to just observe forward and make sure no one was waiting to ambush the avs or the tanks and i was on a metal roof and i stepped",
+    "doc_id": "CNN_ENG_20030507_160538.15",
+    "wnd_id": "CNN_ENG_20030507_160538.15-14",
+    "pycode_event_type": "Attack(ConflictEvent)",
+    "event_main_type": "Conflict",
+    "event_subtype": "Attack",
+    "event_type": "Conflict:Attack",
+    "trigger": {
+      "text": "ambush",
+      "start": 42,
+      "end": 43
+    },
+    "arguments": [
+      {
+        "entity_id": "CNN_ENG_20030507_160538.15-E26-49",
+        "role": "Attacker",
+        "text": "groups",
+        "start": 14,
+        "end": 15
+      },
+      {
+        "entity_id": "CNN_ENG_20030507_160538.15-E21-63",
+        "role": "Place",
+        "text": "area",
+        "start": 8,
+        "end": 9
+      },
+      {
+        "entity_id": "CNN_ENG_20030507_160538.15-E33-57",
+        "role": "Target",
+        "text": "avs",
+        "start": 44,
+        "end": 45
+      },
+      {
+        "entity_id": "CNN_ENG_20030507_160538.15-E34-58",
+        "role": "Target",
+        "text": "tanks",
+        "start": 47,
+        "end": 48
+      },
+      {
+        "entity_id": "CNN_ENG_20030507_160538.15-E29-53",
+        "role": "Instrument",
+        "text": "ak-47s",
+        "start": 17,
+        "end": 20
+      },
+      {
+        "entity_id": "CNN_ENG_20030507_160538.15-E30-54",
+        "role": "Instrument",
+        "text": "rpgs",
+        "start": 22,
+        "end": 23
+      },
+      {
+        "entity_id": "CNN_ENG_20030507_160538.15-E31-55",
+        "role": "Instrument",
+        "text": "what not",
+        "start": 24,
+        "end": 26
+      }
+    ]
+  }
+]

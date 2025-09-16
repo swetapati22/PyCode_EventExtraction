@@ -1,0 +1,125 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Fine which is a child event type of super class JusticeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Fine which is a child event type of super class JusticeEvent
+Arguments:
+Argument 1 -> adjudicator
+Argument 2 -> entity
+Argument 3 -> place
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Fine(JusticeEvent)
+### Input Text ###
+Under terms of the agreement, to be submitted as early as Monday to a judge presiding over the case, MCI would agree to pay the largest fine imposed so far by the SEC on a company that is not a broker-dealer, the Journal said, citing sources close to the matter.
+### Event Trigger ###
+fine
+### Event Arguments ###
+For argument 'Entity' extracted spans ['MCI']
+For argument 'Adjudicator' extracted spans ['judge', 'SEC']
+
+Example 2
+#### Event Type ####
+Fine(JusticeEvent)
+### Input Text ###
+In a separate action against the Monitor, security officials went to its editorial offices on Thursday night and told the management that it was being closed until it paid a fine of 15 million Sudanese pounds (about US$6,000) that was outstanding from a court conviction last year.
+### Event Trigger ###
+fine
+### Event Arguments ###
+For argument 'Entity' extracted spans ['Monitor']
+For argument 'Place' extracted spans ['offices']
+
+Example 3
+#### Event Type ####
+Fine(JusticeEvent)
+### Input Text ###
+In a verdict handed down on Saturday, the judge also ordered Ranjha to pay a fine of 50,000 rupees (about 870 US dollars), they said.
+### Event Trigger ###
+fine
+### Event Arguments ###
+For argument 'Entity' extracted spans ['Ranjha']
+For argument 'Adjudicator' extracted spans ['judge']
+
+Example 4
+#### Event Type ####
+Fine(JusticeEvent)
+### Input Text ###
+Last month, the SEC slapped fines totaling 1.4 billion dollars on 10 Wall Street brokerages to settle charges of conflicts of interest between analysts and investors.
+### Event Trigger ###
+fines
+### Event Arguments ###
+For argument 'Entity' extracted spans ['brokerages']
+For argument 'Adjudicator' extracted spans ['SEC']
+
+Example 5
+#### Event Type ####
+Fine(JusticeEvent)
+### Input Text ###
+It brought stability to California and obstetricians in California will pay 55, 57, $60,000 in Los Angeles and in South Florida in Miami, they'll pay $210,000...(CROSSTALK)
+### Event Trigger ###
+pay
+### Event Arguments ###
+For argument 'Entity' extracted spans ['obstetricians']
+For argument 'Place' extracted spans ['Los Angeles']

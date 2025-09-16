@@ -1,0 +1,47 @@
+[
+  {
+    "id": "CNNHL_ENG_20030513_220910.11-EV7-1",
+    "text": "an oklahoma city judge has ruled prosecutors presented enough evidence at a preliminary hearing to try nichols on murder charges for the other 160 victims of the attack.",
+    "doc_id": "CNNHL_ENG_20030513_220910.11",
+    "wnd_id": "CNNHL_ENG_20030513_220910.11-2",
+    "pycode_event_type": "TrialHearing(JusticeEvent)",
+    "event_main_type": "Justice",
+    "event_subtype": "Trial-Hearing",
+    "event_type": "Justice:Trial-Hearing",
+    "trigger": {
+      "text": "hearing",
+      "start": 13,
+      "end": 14
+    },
+    "arguments": [
+      {
+        "entity_id": "CNNHL_ENG_20030513_220910.11-E8-11",
+        "role": "Adjudicator",
+        "text": "judge",
+        "start": 3,
+        "end": 4
+      },
+      {
+        "entity_id": "CNNHL_ENG_20030513_220910.11-E1-13",
+        "role": "Defendant",
+        "text": "nichols",
+        "start": 16,
+        "end": 17
+      },
+      {
+        "entity_id": "CNNHL_ENG_20030513_220910.11-E9-12",
+        "role": "Prosecutor",
+        "text": "prosecutors",
+        "start": 6,
+        "end": 7
+      },
+      {
+        "entity_id": "CNNHL_ENG_20030513_220910.11-E4-10",
+        "role": "Place",
+        "text": "oklahoma city",
+        "start": 1,
+        "end": 3
+      }
+    ]
+  }
+]

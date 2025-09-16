@@ -1,0 +1,129 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type TransferMoney which is a child event type of super class TransactionEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+TransferMoney which is a child event type of super class TransactionEvent
+Arguments:
+Argument 1 -> giver
+Argument 2 -> recipient
+Argument 3 -> money
+Argument 4 -> time
+Argument 5 -> beneficiary
+Argument 6 -> place
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+TransferMoney(TransactionEvent)
+### Input Text ###
+Of course outspoken organizations such as Planned Parenthood, which gives a lot of money to Democrats, will fight with everything they've got to keep the Democratic platform as liberal as possible.
+### Event Trigger ###
+gives
+### Event Arguments ###
+For argument 'Giver' extracted spans ['Planned Parenthood']
+For argument 'Beneficiary' extracted spans ['Democrats']
+For argument 'Recipient' extracted spans ['Democrats']
+
+Example 2
+#### Event Type ####
+TransferMoney(TransactionEvent)
+### Input Text ###
+A Colorado judge ordered two teen-age girls to pay about $900 for the distress a neighbor said they caused by giving her home-made cookies adorned with paper hearts.
+### Event Trigger ###
+pay
+### Event Arguments ###
+For argument 'Giver' extracted spans ['girls']
+For argument 'Beneficiary' extracted spans ['neighbor']
+For argument 'Place' extracted spans ['Colorado']
+
+Example 3
+#### Event Type ####
+TransferMoney(TransactionEvent)
+### Input Text ###
+Well, as much as they've poured into those coffers, it's much less than what the doctors, the malpractice insurers, the hospital chains and the HMOs and the nursing home chains have poured into members of Congress' coffers.
+### Event Trigger ###
+poured
+### Event Arguments ###
+For argument 'Giver' extracted spans ['doctors', 'insurers', 'chains', 'HMOs', 'chains']
+For argument 'Recipient' extracted spans ['members']
+
+Example 4
+#### Event Type ####
+TransferMoney(TransactionEvent)
+### Input Text ###
+People familiar with Arafat's finances say the Palestinian leader sent Suha $200,000 a month out of the Palestinian Authority's budget for the Office of the President.
+### Event Trigger ###
+sent
+### Event Arguments ###
+For argument 'Giver' extracted spans ['leader', 'Palestinian Authority', 'Office']
+For argument 'Recipient' extracted spans ['Suha']
+
+Example 5
+#### Event Type ####
+TransferMoney(TransactionEvent)
+### Input Text ###
+The world's most powerful fine art auction houses, Sotheby's and Christie's, have agreed to pay 40 million dollars to settle an international price-fixing scam, Sotheby's said.
+### Event Trigger ###
+pay
+### Event Arguments ###
+For argument 'Giver' extracted spans ['houses', 'Sotheby's', 'Christie's']

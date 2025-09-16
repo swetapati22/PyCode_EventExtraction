@@ -1,0 +1,192 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type ArrestJail which is a child event type of super class JusticeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+ArrestJail which is a child event type of super class JusticeEvent
+Arguments:
+Argument 1 -> crime
+Argument 2 -> time
+Argument 3 -> place
+Argument 4 -> person
+Argument 5 -> agent
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+ArrestJail(JusticeEvent)
+### Input Text ###
+Police arrested her in Abilene, Texas, Saturday where she had moved with a friend June 2.
+### Event Trigger ###
+arrested
+### Event Arguments ###
+For argument 'Person' extracted spans ['her']
+For argument 'Place' extracted spans ['Abilene']
+For argument 'Agent' extracted spans ['Police']
+
+Example 2
+#### Event Type ####
+ArrestJail(JusticeEvent)
+### Input Text ###
+coalition forces in baghdad have arrested the palestinian terrorist who led the hijacking of the italian cruise ship the achille lauro in 1985.
+### Event Trigger ###
+arrested
+### Event Arguments ###
+For argument 'Person' extracted spans ['terrorist']
+For argument 'Place' extracted spans ['baghdad']
+For argument 'Agent' extracted spans ['forces']
+
+Example 3
+#### Event Type ####
+ArrestJail(JusticeEvent)
+### Input Text ###
+a man with a pistol was arrested outside of the courthouse and police say he admits planning the bombs.
+### Event Trigger ###
+arrested
+### Event Arguments ###
+For argument 'Person' extracted spans ['man']
+For argument 'Place' extracted spans ['courthouse']
+For argument 'Agent' extracted spans ['police']
+
+Example 4
+#### Event Type ####
+ArrestJail(JusticeEvent)
+### Input Text ###
+and just to be clear, exactly where -- what kind of facility was it that you arrested him at?
+### Event Trigger ###
+arrested
+### Event Arguments ###
+For argument 'Agent' extracted spans ['you']
+For argument 'Person' extracted spans ['him']
+For argument 'Place' extracted spans ['it']
+
+Example 5
+#### Event Type ####
+ArrestJail(JusticeEvent)
+### Input Text ###
+Some 70 people were arrested Saturday as demonstrators clashed with police at the end of a major peace rally here, as at least 200,000 anti-war protesters took to the streets across the United States and Canada.
+### Event Trigger ###
+arrested
+### Event Arguments ###
+For argument 'Person' extracted spans ['people']
+For argument 'Place' extracted spans ['here']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+MergeOrg(BusinessEvent)
+### Input Text ###
+In the latest edition, staff writer Jeremy M. Lazarus reports that the Legislative Black Caucus celebrated killing a bill that would have merged the Department of Minority Business Enterprise (DMBE) with the Department of Business Assistance (DBA).
+### Event Trigger ###
+merged
+### Event Arguments ###
+For argument 'Org' extracted spans ['Department of Minority Business Enterprise', 'Department of Business Assistance']
+
+Example 7
+#### Event Type ####
+TrialHearing(JusticeEvent)
+### Input Text ###
+an oklahoma city judge has ruled prosecutors presented enough evidence at a preliminary hearing to try nichols on murder charges for the other 160 victims of the attack.
+### Event Trigger ###
+hearing
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['judge']
+For argument 'Defendant' extracted spans ['nichols']
+For argument 'Prosecutor' extracted spans ['prosecutors']
+For argument 'Place' extracted spans ['oklahoma city']
+
+Example 8
+#### Event Type ####
+EndOrg(BusinessEvent)
+### Input Text ###
+knew saddam hussein's rej geemg is no more, the focus in iraq is turning from military action to rebuilding which means the coalition's role in the country will have to change.
+### Event Trigger ###
+is no more
+### Event Arguments ###
+For argument 'Place' extracted spans ['iraq']
+For argument 'Org' extracted spans ['rej geemg']
+
+Example 9
+#### Event Type ####
+ReleaseParole(JusticeEvent)
+### Input Text ###
+he called the case and i'm quoting now, a judge's worst nightmare, but he noted that maryland parole boards and the facility where michael serious was held, the institution made what the judge called the final decision on whether to release serious.
+### Event Trigger ###
+release
+### Event Arguments ###
+For argument 'Person' extracted spans ['serious']
+For argument 'Entity' extracted spans ['boards', 'facility']
+
+Example 10
+#### Event Type ####
+Extradite(JusticeEvent)
+### Input Text ###
+The waiver of extradition that she signed simply means that if she skips out and goes to another state, she can't contest the right of the original court to have her hauled back to its jurisdiction, and that the court won't have to initiate the time-consuming process of extraditing her.
+### Event Trigger ###
+extradition
+### Event Arguments ###
+For argument 'Person' extracted spans ['she']
+For argument 'Origin' extracted spans ['state']
+For argument 'Destination' extracted spans ['jurisdiction']
+For argument 'Agent' extracted spans ['court']

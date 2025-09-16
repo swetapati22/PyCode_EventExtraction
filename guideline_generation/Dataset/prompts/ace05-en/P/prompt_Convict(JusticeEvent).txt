@@ -1,0 +1,129 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Convict which is a child event type of super class JusticeEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions, you can take help of examples below to understand the events":
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+3. Define Each Argument: For each argument, provide 5 definitions with detailed examples, you can take help of examples below to understand the arguments associated with the events:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. For each definition, provide 5 illustrative definitions in JSON format.
+5. Remember to not generate any additional information and strictly follow the output format shown below.
+6. Remember also to add detailed information for the events and arguments so that the annotators who are not familiar with machine learning and NLP can still solve the task. Remember to add required domain knowledge and please cover the edge cases when possible.
+
+Structured Output Format: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Convict which is a child event type of super class JusticeEvent
+Arguments:
+Argument 1 -> adjudicator
+Argument 2 -> place
+Argument 3 -> defendant
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Convict(JusticeEvent)
+### Input Text ###
+In December 2001, a Manhattan jury convicted Sotheby's main shareholder and former chairman Alfred Taubman of entering into a price-fixing agreement with Christie's.
+### Event Trigger ###
+convicted
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['Alfred Taubman']
+For argument 'Place' extracted spans ['Manhattan']
+For argument 'Adjudicator' extracted spans ['jury']
+
+Example 2
+#### Event Type ####
+Convict(JusticeEvent)
+### Input Text ###
+Judge Shahid Rafiq, of the district court in the industrial city of Faisalabad, found Ranjha Masih guilty of defiling Koranic verses during a protest rally by the minority Christian community in 1998.
+### Event Trigger ###
+guilty
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['Ranjha Masih']
+For argument 'Place' extracted spans ['city']
+For argument 'Adjudicator' extracted spans ['Shahid Rafiq']
+
+Example 3
+#### Event Type ####
+Convict(JusticeEvent)
+### Input Text ###
+Faisalabad's Catholic Bishop John Joseph, who had been campaigning against the law, shot himself in the head outside a court in Sahiwal district when the judge convicted Christian Ayub Masih under the law in 1998.
+### Event Trigger ###
+convicted
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['Ayub Masih']
+For argument 'Place' extracted spans ['court']
+For argument 'Adjudicator' extracted spans ['judge']
+
+Example 4
+#### Event Type ####
+Convict(JusticeEvent)
+### Input Text ###
+Malaysia's second highest court on Friday rejected an appeal by jailed former Deputy Prime Minister Anwar Ibrahim against his conviction and nine-year prison sentence for sodomy.
+### Event Trigger ###
+conviction
+### Event Arguments ###
+For argument 'Adjudicator' extracted spans ['court']
+For argument 'Defendant' extracted spans ['Anwar Ibrahim']
+For argument 'Place' extracted spans ['Malaysia']
+
+Example 5
+#### Event Type ####
+Convict(JusticeEvent)
+### Input Text ###
+Amnesty International has appealed to Indonesia to spare the lives of convicted drug offenders and others, saying there was no proof the death penalty deters would-be traffickers more effectively than other punishments.
+### Event Trigger ###
+convicted
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['offenders']
+For argument 'Place' extracted spans ['Indonesia']

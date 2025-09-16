@@ -1,0 +1,196 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Attack which is a child event type of super class ConflictEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Attack which is a child event type of super class ConflictEvent
+Arguments:
+Argument 1 -> target
+Argument 2 -> victim
+Argument 3 -> attacker
+Argument 4 -> time
+Argument 5 -> instrument
+Argument 6 -> place
+Argument 7 -> agent
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Attack(ConflictEvent)
+### Input Text ###
+there were small pockets of resistance in the area, two, three man groups who had ak-47s and possible rpgs and what not and our job was to just observe forward and make sure no one was waiting to ambush the avs or the tanks and i was on a metal roof and i stepped
+### Event Trigger ###
+ambush
+### Event Arguments ###
+For argument 'Attacker' extracted spans ['groups']
+For argument 'Place' extracted spans ['area']
+For argument 'Target' extracted spans ['avs', 'tanks']
+For argument 'Instrument' extracted spans ['ak-47s', 'rpgs', 'what not']
+
+Example 2
+#### Event Type ####
+Attack(ConflictEvent)
+### Input Text ###
+luster skipped bail during his trial in january for raping and drugging three women.
+### Event Trigger ###
+raping and drugging
+### Event Arguments ###
+For argument 'Victim' extracted spans ['women']
+For argument 'Agent' extracted spans ['luster']
+
+Example 3
+#### Event Type ####
+Attack(ConflictEvent)
+### Input Text ###
+bombardment of baghdad continues tonight and over the past 20 minutes, explosions rocking baghdad, central baghdad southern baghdad, the outskirts of baghdad, and importantly, as the coalition forces, principally u.s. army forces, move against saddam hussein international airport -- which is about ten miles outside the center of baghdad -- those explosions are intensifies.
+### Event Trigger ###
+bombardment
+### Event Arguments ###
+For argument 'Attacker' extracted spans ['forces', 'u.s. army', 'forces']
+For argument 'Place' extracted spans ['baghdad']
+For argument 'Target' extracted spans ['baghdad', 'baghdad', 'outskirts', 'saddam hussein international airport']
+
+Example 4
+#### Event Type ####
+Attack(ConflictEvent)
+### Input Text ###
+At the same time 2 weapons go off in Washington DC and take out the President, the Vice President, 80 Senators, and 350 congressmen as well as the department of the treasury, Interior, Health and Welfare, Justice, Commerce and the Federal Court system.
+### Event Trigger ###
+take out
+### Event Arguments ###
+For argument 'Place' extracted spans ['Washington DC']
+For argument 'Target' extracted spans ['President', 'President', 'Senators', 'congressmen', 'department', 'Court']
+For argument 'Instrument' extracted spans ['weapons']
+
+Example 5
+#### Event Type ####
+Attack(ConflictEvent)
+### Input Text ###
+for a week now, protesters have been clashing with police and backers of the clerical regime in tehran.
+### Event Trigger ###
+clashing
+### Event Arguments ###
+For argument 'Place' extracted spans ['tehran']
+For argument 'Target' extracted spans ['protesters', 'police', 'backers']
+For argument 'Attacker' extracted spans ['protesters', 'police', 'backers']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+Convict(JusticeEvent)
+### Input Text ###
+In December 2001, a Manhattan jury convicted Sotheby's main shareholder and former chairman Alfred Taubman of entering into a price-fixing agreement with Christie's.
+### Event Trigger ###
+convicted
+### Event Arguments ###
+For argument 'Defendant' extracted spans ['Alfred Taubman']
+For argument 'Place' extracted spans ['Manhattan']
+For argument 'Adjudicator' extracted spans ['jury']
+
+Example 7
+#### Event Type ####
+TransferOwnership(TransactionEvent)
+### Input Text ###
+Mirjana Markovic, the power behind the scenes during Milosevic's 13-year reign, is accused of illegally providing their grandson's nanny with a state-owned luxury apartment in Belgrade in 2000.
+### Event Trigger ###
+providing
+### Event Arguments ###
+For argument 'Beneficiary' extracted spans ['nanny']
+For argument 'Artifact' extracted spans ['apartment']
+For argument 'Seller' extracted spans ['Mirjana Markovic']
+For argument 'Place' extracted spans ['Belgrade']
+
+Example 8
+#### Event Type ####
+Demonstrate(ConflictEvent)
+### Input Text ###
+Protesters also gathered in their thousands in Halifax, Calgary, Edmonton and Vancouver.
+### Event Trigger ###
+gathered
+### Event Arguments ###
+For argument 'Place' extracted spans ['Halifax', 'Calgary', 'Edmonton', 'Vancouver']
+For argument 'Entity' extracted spans ['Protesters']
+
+Example 9
+#### Event Type ####
+Appeal(JusticeEvent)
+### Input Text ###
+Indonesia will delay the execution of six convicts including an Indian on death row after five of them appealed to the Supreme Court for a second review, prosecutors said Thursday.
+### Event Trigger ###
+appealed
+### Event Arguments ###
+For argument 'Place' extracted spans ['Indonesia']
+For argument 'Adjudicator' extracted spans ['Supreme Court']
+For argument 'Plaintiff' extracted spans ['five']
+
+Example 10
+#### Event Type ####
+DeclareBankruptcy(BusinessEvent)
+### Input Text ###
+worldcom once employed 80,000 people and went broke on the largest corporate bankruptcy in the united states.
+### Event Trigger ###
+bankruptcy
+### Event Arguments ###
+For argument 'Place' extracted spans ['united states']
+For argument 'Org' extracted spans ['worldcom']

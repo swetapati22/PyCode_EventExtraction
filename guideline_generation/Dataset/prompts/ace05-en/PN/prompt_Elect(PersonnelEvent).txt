@@ -1,0 +1,190 @@
+You are an expert in annotating NLP datasets for event extraction.Your task is to generate precise and detailed annotation guidelines for the event type Elect which is a child event type of super class PersonnelEvent
+
+### Input Format ###
+```
+Event Schema:
+Event Name and its parent class
+Arguments:
+Arguments separated by new lines. If there are no arguments None will be given.
+
+Examples:
+Examples provided to illustrate the event type and arguments.
+```
+
+### Instructions ###
+1. Identify and List All Unique Arguments: 
+   - Carefully review the schema to identify all arguments relevant to the event type.
+   - Please remember that the examples may not cover all the arguments in the list. In some cases, you may not have arguments at all, in such cases, you can have an empty list for arguments. 
+2. Define the Event Type: Write 5 clear and specific definitions:
+   - Include example triggers.
+   - Highlight key characteristics and scope of the event.
+   - Compare and contrast with closely related events using provided negative examples.
+   - Explain how triggers and outcomes differ for similar event types.
+3. Define Each Argument:** For each argument, provide 5 definitions with detailed examples:
+   - Explain the role and importance of each argument.
+   - Include domain knowledge and address edge cases to clarify ambiguities.
+4. Focus on Distinctions: Use positive examples to describe the event, and negative examples to clarify what the event is not. Explicitly state differences using phrases like:
+   - "Unlike [Related Event Type], this event does not ..."
+   - "Triggers such as [Trigger] are indicative of [Related Event Type], not this event type."
+5. Structured Output: Present the output in the following JSON format:
+   ```json
+   {
+     "Event Definition": [
+       "Definition 1",
+       "Definition 2",
+       "Definition 3",
+       "Definition 4",
+       "Definition 5"
+     ],
+     "Arguments Definitions": {
+       "Argument1": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ],
+       "Argument2": [
+         "Definition 1",
+         "Definition 2",
+         "Definition 3",
+         "Definition 4",
+         "Definition 5"
+       ]
+       // Add more arguments if applicable
+     }
+   }
+   ```
+
+### Output Requirements ###
+- Use detailed yet concise language for event and argument definitions.
+- Incorporate diverse and domain-relevant examples for each definition.
+- Avoid copying examples directly from provided data, create unique variations.
+
+Event Schema:
+Elect which is a child event type of super class PersonnelEvent
+Arguments:
+Argument 1 -> entity
+Argument 2 -> place
+Argument 3 -> person
+Argument 4 -> agent
+
+### The below examples are positive examples, as they match the Event Type being annotated: ###
+
+Example 1
+#### Event Type ####
+Elect(PersonnelEvent)
+### Input Text ###
+Everyone has heard the story: Beatriz Marinello was elected USCF President on August 11, 2003 in Los Angeles.
+### Event Trigger ###
+elected
+### Event Arguments ###
+For argument 'Person' extracted spans ['Beatriz Marinello']
+For argument 'Place' extracted spans ['Los Angeles']
+For argument 'Entity' extracted spans ['USCF']
+
+Example 2
+#### Event Type ####
+Elect(PersonnelEvent)
+### Input Text ###
+According to this person Kerry won decisively not only in Ohio and Florida but also in a number of other States and in the overall popular vote.
+### Event Trigger ###
+won
+### Event Arguments ###
+For argument 'Person' extracted spans ['Kerry']
+For argument 'Place' extracted spans ['Ohio', 'Florida', 'number']
+
+Example 3
+#### Event Type ####
+Elect(PersonnelEvent)
+### Input Text ###
+You know we've come along way when African Americans aren't just winning elected office, as former Gov. Douglas Wilder did, but they're bankrolling candidates for office-- white candidates for office.
+### Event Trigger ###
+winning
+### Event Arguments ###
+For argument 'Person' extracted spans ['Americans', 'Douglas Wilder']
+For argument 'Place' extracted spans ['we']
+
+Example 4
+#### Event Type ####
+Elect(PersonnelEvent)
+### Input Text ###
+Chiluba was Zambia's first democratically elected president.
+### Event Trigger ###
+elected
+### Event Arguments ###
+For argument 'Person' extracted spans ['Chiluba']
+For argument 'Entity' extracted spans ['Zambia']
+
+Example 5
+#### Event Type ####
+Elect(PersonnelEvent)
+### Input Text ###
+Jordanian authorities on Monday said Jordan's first female lawmaker was ineligible to run in June 17 parliamentary elections following her conviction last year over publishing information that harmed the government's reputation.
+### Event Trigger ###
+elections
+### Event Arguments ###
+For argument 'Person' extracted spans ['lawmaker']
+For argument 'Place' extracted spans ['government']
+
+### The following examples are negative examples, as they illustrate different event types provided for contrast and differentiation: ###
+
+Example 6
+#### Event Type ####
+EndOrg(BusinessEvent)
+### Input Text ###
+knew saddam hussein's rej geemg is no more, the focus in iraq is turning from military action to rebuilding which means the coalition's role in the country will have to change.
+### Event Trigger ###
+is no more
+### Event Arguments ###
+For argument 'Place' extracted spans ['iraq']
+For argument 'Org' extracted spans ['rej geemg']
+
+Example 7
+#### Event Type ####
+EndPosition(PersonnelEvent)
+### Input Text ###
+Putin, who enjoyed a warm relationship with former Chinese president Jiang Zeming, has made efforts to nurture ties with Hu and was the first world leader to go to Beijing to meet him in December when he was president-in-waiting.
+### Event Trigger ###
+former
+### Event Arguments ###
+For argument 'Person' extracted spans ['president']
+For argument 'Place' extracted spans ['Chinese']
+For argument 'Entity' extracted spans ['Chinese']
+
+Example 8
+#### Event Type ####
+Attack(ConflictEvent)
+### Input Text ###
+there were small pockets of resistance in the area, two, three man groups who had ak-47s and possible rpgs and what not and our job was to just observe forward and make sure no one was waiting to ambush the avs or the tanks and i was on a metal roof and i stepped
+### Event Trigger ###
+ambush
+### Event Arguments ###
+For argument 'Attacker' extracted spans ['groups']
+For argument 'Place' extracted spans ['area']
+For argument 'Target' extracted spans ['avs', 'tanks']
+For argument 'Instrument' extracted spans ['ak-47s', 'rpgs', 'what not']
+
+Example 9
+#### Event Type ####
+StartOrg(BusinessEvent)
+### Input Text ###
+A U.S.-sponsored forum that brought Iraqi opposition leaders together to shape the country's postwar government began Tuesday with a U.S. promise not to rule Iraq and concluded with an agreement to meet again in 10 days.
+### Event Trigger ###
+shape
+### Event Arguments ###
+For argument 'Org' extracted spans ['government']
+For argument 'Agent' extracted spans ['U.S', 'leaders']
+For argument 'Place' extracted spans ['Iraq']
+
+Example 10
+#### Event Type ####
+Appeal(JusticeEvent)
+### Input Text ###
+Indonesia will delay the execution of six convicts including an Indian on death row after five of them appealed to the Supreme Court for a second review, prosecutors said Thursday.
+### Event Trigger ###
+appealed
+### Event Arguments ###
+For argument 'Place' extracted spans ['Indonesia']
+For argument 'Adjudicator' extracted spans ['Supreme Court']
+For argument 'Plaintiff' extracted spans ['five']
